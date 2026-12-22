@@ -23,12 +23,12 @@ sources:
 - title: Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs
   authors:
   - Tyler B. Hughes
-  id: https://mathdiscoveries.org/results/arxiv-1805-00260-some-results-on-the-palette-ind-synthesis
+  id: "https://doi.org/10.5281/zenodo.25530528"
   type: paper
-  location: https://mathdiscoveries.org/results/arxiv-1805-00260-some-results-on-the-palette-ind-synthesis
+  location: "https://doi.org/10.5281/zenodo.25530528"
   relationship: formalizes
   author_endorsement: participated
-  note: Companion mathematical account for the nine compared statements. No human mathematician has yet refereed the proof.
+  note: "Companion mathematical account for the nine compared statements. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1805-00260-some-results-on-the-palette-ind-synthesis."
 - title: Some results on the palette index of graphs
   authors:
   - Carl Johan Casselgren
