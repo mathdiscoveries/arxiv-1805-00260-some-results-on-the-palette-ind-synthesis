@@ -1,0 +1,264 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+import PaletteIndexBiregular
+
+-- Check axioms for the explicitly queried declarations, including the nine compared theorems.
+-- GraphFoundations
+#print axioms PaletteIndexBiregular.toMultigraph_isIncident_inl
+#print axioms PaletteIndexBiregular.toMultigraph_isIncident_inr
+#print axioms PaletteIndexBiregular.toMultigraph_palette_inl
+#print axioms PaletteIndexBiregular.toMultigraph_palette_inr
+#print axioms PaletteIndexBiregular.palettes_eq_union
+#print axioms PaletteIndexBiregular.isProperColoring_iff
+#print axioms PaletteIndexBiregular.sum_subDegL
+#print axioms PaletteIndexBiregular.sum_subDegR
+#print axioms PaletteIndexBiregular.sum_degL
+#print axioms PaletteIndexBiregular.sum_degR
+#print axioms PaletteIndexBiregular.biregular_edge_count
+#print axioms PaletteIndexBiregular.biregular_card_eq
+#print axioms PaletteIndexBiregular.card_paletteL_of_proper
+#print axioms PaletteIndexBiregular.card_paletteR_of_proper
+#print axioms PaletteIndexBiregular.palettes_card_add_of_biregular
+#print axioms PaletteIndexBiregular.color_class_card_eq_left
+#print axioms PaletteIndexBiregular.color_class_card_eq_right
+#print axioms PaletteIndexBiregular.palettes_card_comp_inj
+#print axioms PaletteIndexBiregular.isProperColoring_comp_inj
+#print axioms PaletteIndexBiregular.paletteIndex_le
+#print axioms PaletteIndexBiregular.exists_coloring_paletteIndex
+#print axioms PaletteIndexBiregular.le_paletteIndex_of_forall
+#print axioms PaletteIndexBiregular.exists_matching_saturating_Y_of_hall
+#print axioms PaletteIndexBiregular.exists_matching_saturating_Y_of_deg_bound
+#print axioms PaletteIndexBiregular.exists_matching_covering_maxDeg
+#print axioms PaletteIndexBiregular.konig_edge_coloring
+#print axioms PaletteIndexBiregular.konig_subgraph_coloring
+#print axioms PaletteIndexBiregular.resPath_of_reflTransGen
+#print axioms PaletteIndexBiregular.resPath_nodup_of_min
+#print axioms PaletteIndexBiregular.resPath_toggle_deg
+#print axioms PaletteIndexBiregular.hoffman_cut1_violation_of_left_defic
+#print axioms PaletteIndexBiregular.hoffman_bipartite_subgraph
+#print axioms PaletteIndexBiregular.LoopedMultigraph.outDeg_add_inDeg
+#print axioms PaletteIndexBiregular.openSimpleTrail_len_le
+#print axioms PaletteIndexBiregular.exists_balanced_nonempty_sub
+#print axioms PaletteIndexBiregular.exists_balanced_orientation
+#print axioms PaletteIndexBiregular.petersen_two_factor_decomp
+#print axioms PaletteIndexBiregular.exists_cycle_of_deg_zero_or_two
+#print axioms PaletteIndexBiregular.hasDisjointCyclesCovering_of_deg_zero_or_two
+#print axioms PaletteIndexBiregular.exists_deg_zero_or_two_of_disjoint_cycles
+#print axioms PaletteIndexBiregular.bipartite_deg2_path_matching_and_coloring
+#print axioms PaletteIndexBiregular.exists_two_coloring_two_matchings
+
+-- TutteMatching
+#print axioms PaletteIndexBiregular.sgReach_refl
+#print axioms PaletteIndexBiregular.sgReach_symm
+#print axioms PaletteIndexBiregular.sgReach_trans
+#print axioms PaletteIndexBiregular.sgComp_eq_of_mem
+#print axioms PaletteIndexBiregular.sgComps_pairwiseDisjoint
+#print axioms PaletteIndexBiregular.oddComponents_le_finset
+#print axioms PaletteIndexBiregular.tutte_one_factor_theorem
+
+-- OddComponents
+#print axioms PaletteIndexBiregular.oddComps_parity
+#print axioms PaletteIndexBiregular.oddComps_erase_diff_le_one
+
+-- TutteFactor
+#print axioms PaletteIndexBiregular.card_tutteVert
+#print axioms PaletteIndexBiregular.tutteProject_is_two_factor
+#print axioms PaletteIndexBiregular.card_tutteProject_fiber
+#print axioms PaletteIndexBiregular.hasSpanningRegularPlus_two_iff_tutte
+#print axioms PaletteIndexBiregular.lovasz_cut_of_two_factor
+#print axioms PaletteIndexBiregular.two_factor_of_lovasz_cut
+
+-- Theorem1
+#print axioms PaletteIndexBiregular.sum_mult_left
+#print axioms PaletteIndexBiregular.sum_mult_right
+#print axioms PaletteIndexBiregular.mult_le_degL
+#print axioms PaletteIndexBiregular.mult_le_degR
+#print axioms PaletteIndexBiregular.isMatching_iff_subDeg
+#print axioms PaletteIndexBiregular.coversLeft_iff_subDegL_eq_one
+#print axioms PaletteIndexBiregular.potentialAt35_le_four
+#print axioms PaletteIndexBiregular.potential35_le_four_card_Y
+#print axioms PaletteIndexBiregular.triple_edge_unique_endpoints
+#print axioms PaletteIndexBiregular.exists_admissible_matching_35
+#print axioms PaletteIndexBiregular.potentialAt35_diff_mono
+#print axioms PaletteIndexBiregular.local_lemma_1_1_deletion
+#print axioms PaletteIndexBiregular.local_lemma_1_1_addition
+#print axioms PaletteIndexBiregular.exists_samples35
+#print axioms PaletteIndexBiregular.claim_1_2_of_no_gain_exchange
+#print axioms PaletteIndexBiregular.mf_of_cut35
+#print axioms PaletteIndexBiregular.claim_1_2_of_min_potential
+#print axioms PaletteIndexBiregular.exists_mf_subgraph_35
+#print axioms PaletteIndexBiregular.isCyclicInterval_zmod5_3
+#print axioms PaletteIndexBiregular.isCyclicInterval_zmod5_univ
+#print axioms PaletteIndexBiregular.cyclic_interval_5_coloring_of_mf
+#print axioms PaletteIndexBiregular.cyclic_interval_5_palettes_le_six
+#print axioms PaletteIndexBiregular.paletteIndex_le_six_of_35
+
+-- Theorem4
+#print axioms PaletteIndexBiregular.sum_palMultL
+#print axioms PaletteIndexBiregular.sum_palMultR
+#print axioms PaletteIndexBiregular.color_freq_eq_sum_palMultL
+#print axioms PaletteIndexBiregular.color_freq_eq_sum_palMultR
+#print axioms PaletteIndexBiregular.color_freq_left_eq_right
+#print axioms PaletteIndexBiregular.palMultL_pos
+#print axioms PaletteIndexBiregular.palMultR_pos
+#print axioms PaletteIndexBiregular.palMultL_le_card_Y
+#print axioms PaletteIndexBiregular.deficit_sharing
+#print axioms PaletteIndexBiregular.full_class_properties
+#print axioms PaletteIndexBiregular.sum_deficit_identity
+#print axioms PaletteIndexBiregular.konig_regular_subpart
+#print axioms PaletteIndexBiregular.theorem_4_integral_ratio
+#print axioms PaletteIndexBiregular.base36Nbr_inj
+#print axioms PaletteIndexBiregular.base36Nbr_degR
+#print axioms PaletteIndexBiregular.base36Col_injL
+#print axioms PaletteIndexBiregular.base36Col_injR
+#print axioms PaletteIndexBiregular.base36Col_four_palettes
+#print axioms PaletteIndexBiregular.base36Nbr_half_even
+#print axioms PaletteIndexBiregular.transport_bip_properties
+#print axioms PaletteIndexBiregular.theorem_4_sharpness_3t_6t
+#print axioms PaletteIndexBiregular.theorem_4_nonintegral_core
+#print axioms PaletteIndexBiregular.theorem_4_nonintegral_lower_bounds
+#print axioms PaletteIndexBiregular.paletteIndex_ge_five_of_35
+#print axioms PaletteIndexBiregular.theorem_4_half_integral_iff
+#print axioms PaletteIndexBiregular.theorem_4_complete_bipartite_half_integral
+
+-- Theorem2
+#print axioms PaletteIndexBiregular.toMultigraph_subDeg_inl
+#print axioms PaletteIndexBiregular.toMultigraph_subDeg_inr
+#print axioms PaletteIndexBiregular.hasSpanningEvenCover_iff_hasDisjointCycleCoverOfY
+#print axioms PaletteIndexBiregular.hasSpanningEvenCover_iff_hasSpanningRegularPlus_two
+#print axioms PaletteIndexBiregular.exists_proper_5_col_5_palettes_of_even_cover
+#print axioms PaletteIndexBiregular.hasSpanningEvenCover_of_two_paired_colors
+#print axioms PaletteIndexBiregular.hasSpanningEvenCover_of_full_class
+#print axioms PaletteIndexBiregular.hasSpanningEvenCover_of_paletteIndex_eq_five
+#print axioms PaletteIndexBiregular.theorem_2_exact_dichotomy_aux
+#print axioms PaletteIndexBiregular.transport_bip_bridges
+#print axioms PaletteIndexBiregular.c0Edges_inj
+#print axioms PaletteIndexBiregular.c0Edges_degL
+#print axioms PaletteIndexBiregular.c0Edges_degR
+#print axioms PaletteIndexBiregular.c0_common_nbrs_ge3
+#print axioms PaletteIndexBiregular.d0Edges_inj
+#print axioms PaletteIndexBiregular.d0Edges_degL
+#print axioms PaletteIndexBiregular.d0Edges_degR
+#print axioms PaletteIndexBiregular.d0_cycle_common_nbrs_ge2
+#print axioms PaletteIndexBiregular.reachableIn_of_edge
+#print axioms PaletteIndexBiregular.reachableIn_symm
+#print axioms PaletteIndexBiregular.familyGraph_D_two_edge_conn
+#print axioms PaletteIndexBiregular.familyGraph_C_two_edge_conn
+#print axioms PaletteIndexBiregular.familyGraph_properties
+#print axioms PaletteIndexBiregular.theorem_2_infinite_bridge_family_aux
+#print axioms PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound_aux
+
+-- Corollaries
+#print axioms PaletteIndexBiregular.palette5_basic
+#print axioms PaletteIndexBiregular.palette5_support_edges
+#print axioms PaletteIndexBiregular.exists_perm5_of_distinct
+#print axioms PaletteIndexBiregular.paired_color_cover
+#print axioms PaletteIndexBiregular.isolated_weight
+#print axioms PaletteIndexBiregular.four_pair_weights
+#print axioms PaletteIndexBiregular.five_pair_weights
+#print axioms PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality_aux
+#print axioms PaletteIndexBiregular.cycle_edges_not_bridge
+#print axioms PaletteIndexBiregular.bridgeDelComp_self
+#print axioms PaletteIndexBiregular.bridgeDelComp_eq_of_mem
+#print axioms PaletteIndexBiregular.bridgeDelComp_disjoint_of_ne
+#print axioms PaletteIndexBiregular.bridge_endpoints_diff_comp
+#print axioms PaletteIndexBiregular.nonBridge_endpoints_same_comp
+#print axioms PaletteIndexBiregular.isCyclicInterval_add
+#print axioms PaletteIndexBiregular.local_test_B_general
+#print axioms PaletteIndexBiregular.g24Edges_inj
+#print axioms PaletteIndexBiregular.g24Edges_degL
+#print axioms PaletteIndexBiregular.g24Edges_degR
+#print axioms PaletteIndexBiregular.g24EvenCover_degR
+#print axioms PaletteIndexBiregular.g24EvenCover_degL
+#print axioms PaletteIndexBiregular.g24_bypass_valid
+#print axioms PaletteIndexBiregular.g24_connected
+#print axioms PaletteIndexBiregular.g24_bridges
+#print axioms PaletteIndexBiregular.cycle_vert_mem
+#print axioms PaletteIndexBiregular.cycle_vert_index
+#print axioms PaletteIndexBiregular.exists_g24_bridged_five
+#print axioms PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly_aux
+
+-- Theorem3
+#print axioms PaletteIndexBiregular.layerCol_val_false
+#print axioms PaletteIndexBiregular.layerCol_val_true
+#print axioms PaletteIndexBiregular.layerCol_ne_zero
+#print axioms PaletteIndexBiregular.layerCol_inj
+#print axioms PaletteIndexBiregular.layerCol_exhaust
+#print axioms PaletteIndexBiregular.cyclic_interval_complement_pair
+#print axioms PaletteIndexBiregular.isCyclicInterval_compl_pair
+#print axioms PaletteIndexBiregular.theorem_3_multilayer_iff
+#print axioms PaletteIndexBiregular.pot3_step_eq
+#print axioms PaletteIndexBiregular.delta3_mono
+#print axioms PaletteIndexBiregular.pot3_ineq1
+#print axioms PaletteIndexBiregular.pot3_ineq2
+#print axioms PaletteIndexBiregular.theorem_3_first_layer_and_3r_bound
+#print axioms PaletteIndexBiregular.theorem_3_factor_lower_bound
+#print axioms PaletteIndexBiregular.paletteIndex_ge_six_of_57_or_79
+#print axioms PaletteIndexBiregular.g32_simple_L
+#print axioms PaletteIndexBiregular.g32_degL
+#print axioms PaletteIndexBiregular.g32_degR
+#print axioms PaletteIndexBiregular.g32_col_L
+#print axioms PaletteIndexBiregular.g32_col_R
+#print axioms PaletteIndexBiregular.g32_palettes_card
+#print axioms PaletteIndexBiregular.exists_g32_seven_nine_six_palettes
+#print axioms PaletteIndexBiregular.hasSpanningRegularPlus_two_of_even
+#print axioms PaletteIndexBiregular.maxEvenHalfFactor_eq_zero_iff
+#print axioms PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation_aux
+
+-- Additional proof components
+#print axioms PaletteIndexBiregular.cycle_weights
+#print axioms PaletteIndexBiregular.cyclic_transport
+#print axioms PaletteIndexBiregular.doubled_left
+#print axioms PaletteIndexBiregular.doubled_right
+#print axioms PaletteIndexBiregular.enumerate_pairs
+#print axioms PaletteIndexBiregular.exists_first_layer_34
+#print axioms PaletteIndexBiregular.claim_3_1_of_no_exchange
+#print axioms PaletteIndexBiregular.ExchangeRun.bound
+#print axioms PaletteIndexBiregular.terminal_exchange
+#print axioms PaletteIndexBiregular.claim_1_2_of_no_exchange
+#print axioms PaletteIndexBiregular.local_mf35
+#print axioms PaletteIndexBiregular.local_layer_matching
+#print axioms PaletteIndexBiregular.exists_layer_matching
+#print axioms PaletteIndexBiregular.factor_closed
+#print axioms PaletteIndexBiregular.factor_max_lt
+#print axioms PaletteIndexBiregular.factor_pairs
+#print axioms PaletteIndexBiregular.factor_shape
+#print axioms PaletteIndexBiregular.factor_sizes
+#print axioms PaletteIndexBiregular.factor_support_edges
+#print axioms PaletteIndexBiregular.familyGraph_connectivity
+#print axioms PaletteIndexBiregular.familyGraph_degrees
+#print axioms PaletteIndexBiregular.forbid_two_three
+#print axioms PaletteIndexBiregular.g32_connected
+#print axioms PaletteIndexBiregular.incidence_sum
+#print axioms PaletteIndexBiregular.larger_two
+#print axioms PaletteIndexBiregular.layer_one_val
+#print axioms PaletteIndexBiregular.mem_perfectMatchings_iff
+#print axioms PaletteIndexBiregular.no_backtrack_walk
+#print axioms PaletteIndexBiregular.no_five_palettes
+#print axioms PaletteIndexBiregular.odd_weights
+#print axioms PaletteIndexBiregular.outside_distinct
+#print axioms PaletteIndexBiregular.outside_equal
+#print axioms PaletteIndexBiregular.outside_pair
+#print axioms PaletteIndexBiregular.palette_difference
+#print axioms PaletteIndexBiregular.smaller_two
+#print axioms PaletteIndexBiregular.sum_at_vertex
+
+#print axioms PaletteIndexBiregular.sum_copy_edges
+#print axioms PaletteIndexBiregular.trace_cycle
+#print axioms PaletteIndexBiregular.two_neighbors
+
+-- Main
+#print axioms PaletteIndexBiregular.theorem_1_cyclic_interval_5_coloring_and_mf_subgraph
+#print axioms PaletteIndexBiregular.theorem_2_exact_dichotomy
+#print axioms PaletteIndexBiregular.theorem_2_infinite_bridge_family
+#print axioms PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound
+#print axioms PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality
+#print axioms PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly
+#print axioms PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound
+#print axioms PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation
+#print axioms PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification

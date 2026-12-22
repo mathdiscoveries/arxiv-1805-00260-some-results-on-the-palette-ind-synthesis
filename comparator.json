@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PaletteIndexBiregular.theorem_1_cyclic_interval_5_coloring_and_mf_subgraph",
+    "PaletteIndexBiregular.theorem_2_exact_dichotomy",
+    "PaletteIndexBiregular.theorem_2_infinite_bridge_family",
+    "PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound",
+    "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality",
+    "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly",
+    "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound",
+    "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+    "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

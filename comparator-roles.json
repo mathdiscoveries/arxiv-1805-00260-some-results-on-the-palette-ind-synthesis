@@ -1,0 +1,18 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "main (3,5)-biregular cyclic interval 5-coloring, exact palette-index dichotomy, bridge-deletion localization, (2r-1,2r+1) multi-layer and factor bounds, or universal (a,b)-biregular palette-index gap theorem"
+  },
+  "roles": {
+    "PaletteIndexBiregular.theorem_1_cyclic_interval_5_coloring_and_mf_subgraph": "core",
+    "PaletteIndexBiregular.theorem_2_exact_dichotomy": "core",
+    "PaletteIndexBiregular.theorem_2_infinite_bridge_family": "core",
+    "PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound": "core",
+    "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality": "core",
+    "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly": "core",
+    "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound": "core",
+    "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation": "core",
+    "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification": "core"
+  }
+}

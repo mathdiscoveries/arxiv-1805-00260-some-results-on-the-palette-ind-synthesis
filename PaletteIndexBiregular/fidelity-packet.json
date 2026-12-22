@@ -1,0 +1,804 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "left",
+              "type": "E → X"
+            },
+            {
+              "binder": "explicit",
+              "name": "right",
+              "type": "E → Y"
+            }
+          ],
+          "name": "PaletteIndexBiregular.BipMultigraph.mk",
+          "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → (E → X) → (E → Y) → PaletteIndexBiregular.BipMultigraph X Y E"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "left",
+          "projection": "PaletteIndexBiregular.BipMultigraph.left",
+          "type": "E → X"
+        },
+        {
+          "binder": "explicit",
+          "name": "right",
+          "projection": "PaletteIndexBiregular.BipMultigraph.right",
+          "type": "E → Y"
+        }
+      ],
+      "kind": "structure",
+      "name": "PaletteIndexBiregular.BipMultigraph",
+      "type": "Type u_1 → Type u_2 → Type u_3 → Type (max (max u_1 u_2) u_3)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.CoversLeft",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → X → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (M : Finset E)\n    (x : X) =>\n  ∃ e ∈ M, G.left e = x"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasDisjointCycleCoverOfY",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype Y] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype Y] [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) =>\n  G.toMultigraph.HasDisjointCyclesCovering Finset.univ (Finset.image Sum.inr Finset.univ)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasHalfIntegralStructure",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype X] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → ℕ → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (s k : ℕ) =>\n  ∃ (Xpart : Fin (k - 2) → Finset X),\n    (∀ (i j : Fin (k - 2)), i ≠ j → Disjoint (Xpart i) (Xpart j)) ∧\n      (∀ (i : Fin (k - 2)), G.IsRegularSubPart (2 * s) (Xpart i)) ∧\n        have X' := Finset.univ \\ Finset.univ.biUnion Xpart;\n        G.HasStructureH1 s X' ∨ G.HasStructureH2 s X'"
+    },
+    {
+      "equations": [
+        {
+          "name": "PaletteIndexBiregular.BipMultigraph.HasMultiLayerDecomp.eq_1",
+          "statement": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (r : ℕ), G.HasMultiLayerDecomp r = ∃ (M : Finset E) (H : Fin r → Finset E) (W : Fin (r + 1) → Finset X), G.IsMatching M ∧ G.SaturatesY M ∧ (∀ (j : Fin r), Disjoint M (H j)) ∧ (∀ (j₁ j₂ : Fin r), j₁ ≠ j₂ → Disjoint (H j₁) (H j₂)) ∧ (∀ (e : E), e ∈ M ∨ ∃ (j : Fin r), e ∈ H j) ∧ (∀ (x : X), x ∈ W 0 ↔ ¬G.CoversLeft M x) ∧ (∀ (j₁ j₂ : Fin (r + 1)), j₁ ≠ j₂ → Disjoint (W j₁) (W j₂)) ∧ (∀ (x : X), ∃ (j : Fin (r + 1)), x ∈ W j) ∧ (∀ (j : Fin r) (y : Y), G.subDegR (H j) y = 2) ∧ ∀ (j : Fin r) (x : X), if (↑j : ℕ) + 1 < r then G.subDegL (H j) x = if x ∈ W ⟨(↑j : ℕ), ⋯⟩ ∨ x ∈ W ⟨(↑j : ℕ) + 1, ⋯⟩ then 1 else 2 else G.subDegL (H j) x = if x ∈ W ⟨(↑j : ℕ), ⋯⟩ then 1 else if x ∈ W ⟨(↑j : ℕ) + 1, ⋯⟩ then 0 else 2"
+        }
+      ],
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasMultiLayerDecomp",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (r : ℕ) =>\n  ∃ (M : Finset E) (H : Fin r → Finset E) (W : Fin (r + 1) → Finset X),\n    G.IsMatching M ∧\n      G.SaturatesY M ∧\n        (∀ (j : Fin r), Disjoint M (H j)) ∧\n          (∀ (j₁ j₂ : Fin r), j₁ ≠ j₂ → Disjoint (H j₁) (H j₂)) ∧\n            (∀ (e : E), e ∈ M ∨ ∃ (j : Fin r), e ∈ H j) ∧\n              (∀ (x : X), x ∈ W 0 ↔ ¬G.CoversLeft M x) ∧\n                (∀ (j₁ j₂ : Fin (r + 1)), j₁ ≠ j₂ → Disjoint (W j₁) (W j₂)) ∧\n                  (∀ (x : X), ∃ (j : Fin (r + 1)), x ∈ W j) ∧\n                    (∀ (j : Fin r) (y : Y), G.subDegR (H j) y = 2) ∧\n                      ∀ (j : Fin r) (x : X),\n                        if ↑j + 1 < r then G.subDegL (H j) x = if x ∈ W ⟨↑j, ⋯⟩ ∨ x ∈ W ⟨↑j + 1, ⋯⟩ then 1 else 2\n                        else G.subDegL (H j) x = if x ∈ W ⟨↑j, ⋯⟩ then 1 else if x ∈ W ⟨↑j + 1, ⋯⟩ then 0 else 2",
+      "value_typed": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (r : ℕ) =>\n  ∃ (M : Finset E) (H : Fin r → Finset E) (W : Fin (r + 1) → Finset X),\n    G.IsMatching M ∧\n      G.SaturatesY M ∧\n        (∀ (j : Fin r), Disjoint M (H j)) ∧\n          (∀ (j₁ j₂ : Fin r), j₁ ≠ j₂ → Disjoint (H j₁) (H j₂)) ∧\n            (∀ (e : E), e ∈ M ∨ ∃ (j : Fin r), e ∈ H j) ∧\n              (∀ (x : X), x ∈ W 0 ↔ ¬G.CoversLeft M x) ∧\n                (∀ (j₁ j₂ : Fin (r + 1)), j₁ ≠ j₂ → Disjoint (W j₁) (W j₂)) ∧\n                  (∀ (x : X), ∃ (j : Fin (r + 1)), x ∈ W j) ∧\n                    (∀ (j : Fin r) (y : Y), G.subDegR (H j) y = 2) ∧\n                      ∀ (j : Fin r) (x : X),\n                        if (↑j : ℕ) + 1 < r then\n                          G.subDegL (H j) x = if x ∈ W ⟨(↑j : ℕ), ⋯⟩ ∨ x ∈ W ⟨(↑j : ℕ) + 1, ⋯⟩ then 1 else 2\n                        else\n                          G.subDegL (H j) x =\n                            if x ∈ W ⟨(↑j : ℕ), ⋯⟩ then 1 else if x ∈ W ⟨(↑j : ℕ) + 1, ⋯⟩ then 0 else 2"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasRegularKPartition",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → ℕ → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (a k : ℕ) =>\n  ∃ (Xpart : Fin k → Finset X),\n    (∀ (i j : Fin k), i ≠ j → Disjoint (Xpart i) (Xpart j)) ∧\n      (∀ (x : X), ∃ (i : Fin k), x ∈ Xpart i) ∧ ∀ (i : Fin k), G.IsRegularSubPart a (Xpart i)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasSpanningEvenCover",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) =>\n  ∃ (F : Finset E), (∀ (y : Y), G.subDegR F y = 2) ∧ ∀ (x : X), G.subDegL F x = 0 ∨ G.subDegL F x = 2"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasSpanningRegularPlus",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (k : ℕ) =>\n  ∃ (F : Finset E) (L : Finset X),\n    (∀ (y : Y), G.subDegR F y = k) ∧ ∀ (x : X), (G.subDegL F x + if x ∈ L then 2 else 0) = k"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasStructureH1",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → Finset X → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (s : ℕ)\n    (X' : Finset X) =>\n  ∃ (Xlast : Finset X) (Y₁ : Finset Y) (Y₂ : Finset Y),\n    Xlast ⊆ X' ∧\n      G.IsRegularSubPart (2 * s) Xlast ∧\n        Disjoint Y₁ Y₂ ∧\n          (∀ (y : Y), y ∈ Y₁ ∨ y ∈ Y₂) ∧\n            ∀ x ∈ X' \\ Xlast,\n              {e : E | G.left e = x ∧ G.right e ∈ Y₁}.card = s ∧ {e : E | G.left e = x ∧ G.right e ∈ Y₂}.card = s"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.HasStructureH2",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → Finset X → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (s : ℕ)\n    (X' : Finset X) =>\n  ∃ (A : Fin 3 → Finset X) (E_omit : Fin 3 → Finset E),\n    (∀ (i j : Fin 3), i ≠ j → Disjoint (A i) (A j)) ∧\n      (∀ (x : X), x ∈ X' ↔ ∃ (i : Fin 3), x ∈ A i) ∧\n        (∀ (i j : Fin 3), i ≠ j → Disjoint (E_omit i) (E_omit j)) ∧\n          (∀ (e : E), G.left e ∈ X' ↔ ∃ (m : Fin 3), e ∈ E_omit m) ∧\n            (∀ (m : Fin 3), ∀ e ∈ E_omit m, G.left e ∉ A m) ∧\n              (∀ (m : Fin 3), ∀ x ∈ X', x ∉ A m → G.subDegL (E_omit m) x = s) ∧\n                ∀ (m : Fin 3) (y : Y), G.subDegR (E_omit m) y = s"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsAdmissibleMatching35",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (M : Finset E) =>\n  G.IsMatching M ∧ G.SaturatesY M ∧ ∀ (y : Y) (x : X), G.mult x y = 3 → ∃ e ∈ M, G.left e = x ∧ G.right e = y"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsBiregular",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → ℕ → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (a b : ℕ) =>\n  Nonempty X ∧ Nonempty Y ∧ (∀ (x : X), G.degL x = a) ∧ ∀ (y : Y), G.degR y = b"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsCyclicIntervalColoring",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} →\n      [Fintype E] → {t : ℕ} → [NeZero t] → PaletteIndexBiregular.BipMultigraph X Y E → (E → ZMod t) → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] {t : ℕ} [NeZero t]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) (φ : E → ZMod t) =>\n  G.toMultigraph.IsCyclicIntervalColoring φ"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsFixedHigh",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Y → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (y : Y) =>\n  ∃ (x : X), G.mult x y = 3"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsMFSubgraph",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → Finset E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (M B : Finset E) =>\n  G.IsMatching M ∧\n    G.SaturatesY M ∧\n      Disjoint M B ∧\n        (∀ (y : Y), G.subDegR B y = 2) ∧\n          (∀ (x : X), ¬G.CoversLeft M x → G.subDegL B x = 2) ∧ ∀ (x : X), G.CoversLeft M x → G.subDegL B x ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsMatching",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (M : Finset E) =>\n  ∀ e₁ ∈ M, ∀ e₂ ∈ M, e₁ ≠ e₂ → G.left e₁ ≠ G.left e₂ ∧ G.right e₁ ≠ G.right e₂"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsProperColoring",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → {C : Type u_4} → PaletteIndexBiregular.BipMultigraph X Y E → (E → C) → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} {C : Type u_4} (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (φ : E → C) =>\n  G.toMultigraph.IsProperColoring φ"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsRegularSubPart",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → Finset X → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (a : ℕ)\n    (S : Finset X) =>\n  ∀ (y : Y), {e : E | G.left e ∈ S ∧ G.right e = y}.card = a"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.IsSimple",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) =>\n  ∀ (x : X) (y : Y), G.mult x y ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.SaturatesY",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (M : Finset E) =>\n  ∀ (y : Y), ∃ e ∈ M, G.right e = y"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.cutEdges",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Finset (X ⊕ Y) → Finset (X ⊕ Y) → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (S T : Finset (X ⊕ Y)) =>\n  {e : E | Sum.inl (G.left e) ∈ S ∧ Sum.inr (G.right e) ∈ T ∨ Sum.inl (G.left e) ∈ T ∧ Sum.inr (G.right e) ∈ S}.card"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.degL",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → X → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (x : X) =>\n  G.subDegL Finset.univ x"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.degR",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Y → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (y : Y) =>\n  G.subDegR Finset.univ y"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.maxEvenHalfFactor",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} → [Fintype X] → [Fintype Y] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype Y] [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) (r : ℕ) =>\n  {h ∈ Finset.range (r + 1) | G.HasSpanningRegularPlus (2 * h)}.sup id"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.missingPairCount",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} →\n      {t : ℕ} → [Fintype X] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → (E → Fin t) → Fin t → Fin t → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} {t : ℕ} [Fintype X] [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) (φ : E → Fin t) (c₁ c₂ : Fin t) =>\n  {x : X | c₁ ∉ G.paletteL φ x ∧ c₂ ∉ G.paletteL φ x}.card"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.mult",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → X → Y → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (x : X)\n    (y : Y) =>\n  {e : E | G.left e = x ∧ G.right e = y}.card"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.paletteIndex",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} → [Fintype X] → [Fintype Y] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype Y] [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) =>\n  sInf {p : ℕ | ∃ (n : ℕ) (φ : E → Fin n), G.IsProperColoring φ ∧ (G.palettes φ).card = p}"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.paletteL",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} → {C : Type u_4} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → (E → C) → X → Finset C",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} {C : Type u_4} [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) (φ : E → C) (x : X) =>\n  Finset.image φ {e : E | G.left e = x}"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.palettes",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} →\n      {C : Type u_4} →\n        [Fintype X] →\n          [Fintype Y] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → (E → C) → Finset (Finset C)",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} {C : Type u_4} [Fintype X] [Fintype Y] [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) (φ : E → C) =>\n  G.toMultigraph.palettes φ"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.potential35",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype Y] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype Y] [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (M : Finset E) =>\n  ∑ y : Y with ¬G.IsFixedHigh y, G.potentialAt35 y (G.unmatchedDeg M y)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.potentialAt35",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Y → ℕ → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E) (y : Y)\n    (d : ℕ) =>\n  if ∃ (x : X), G.mult x y = 2 then\n    match d with\n    | 0 => 0\n    | 1 => 0\n    | 2 => 1\n    | 3 => 2\n    | x => 4\n  else\n    match d with\n    | 0 => 0\n    | 1 => 0\n    | 2 => 0\n    | 3 => 1\n    | x => 3"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.qOdd",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} →\n      [Fintype X] →\n        [Fintype Y] → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Finset (X ⊕ Y) → Finset (X ⊕ Y) → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype Y] [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) (S T : Finset (X ⊕ Y)) =>\n  {C ∈ G.remComponents S T | Odd (G.cutEdges C T)}.card"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.remComponents",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} →\n      [Fintype X] →\n        [Fintype Y] →\n          [Fintype E] →\n            PaletteIndexBiregular.BipMultigraph X Y E → Finset (X ⊕ Y) → Finset (X ⊕ Y) → Finset (Finset (X ⊕ Y))",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype Y] [Fintype E]\n    (G : PaletteIndexBiregular.BipMultigraph X Y E) (S T : Finset (X ⊕ Y)) =>\n  have R := Finset.univ \\ (S ∪ T);\n  have F_R := {e : E | Sum.inl (G.left e) ∈ R ∧ Sum.inr (G.right e) ∈ R};\n  Finset.image (fun (v : X ⊕ Y) => {u ∈ R | G.toMultigraph.ReachableIn F_R v u}) R"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.subDegL",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → X → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (F : Finset E)\n    (x : X) =>\n  {e ∈ F | G.left e = x}.card"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.subDegR",
+      "type": "{X : Type u_1} → {Y : Type u_2} → {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → Y → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) (F : Finset E)\n    (y : Y) =>\n  {e ∈ F | G.right e = y}.card"
+    },
+    {
+      "equations": [
+        {
+          "name": "PaletteIndexBiregular.BipMultigraph.toMultigraph.eq_1",
+          "statement": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E), G.toMultigraph = { end1 := fun (e : E) => Sum.inl (G.left e), end2 := fun (e : E) => Sum.inr (G.right e), loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.toMultigraph",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → PaletteIndexBiregular.Multigraph (X ⊕ Y) E",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) =>\n  { end1 := fun (e : E) => Sum.inl (G.left e), end2 := fun (e : E) => Sum.inr (G.right e), loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.BipMultigraph.unmatchedDeg",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} → {E : Type u_3} → [Fintype E] → PaletteIndexBiregular.BipMultigraph X Y E → Finset E → Y → ℕ",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (M : Finset E) (y : Y) =>\n  {e : E | G.right e = y ∧ ¬G.CoversLeft M (G.left e)}.card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod t"
+      ],
+      "kind": "def",
+      "name": "PaletteIndexBiregular.IsCyclicInterval",
+      "type": "{t : ℕ} → [NeZero t] → Finset (ZMod t) → Prop",
+      "value": "fun {t : ℕ} [NeZero t] (S : Finset (ZMod t)) =>\n  ∃ (a : ZMod t), ∃ len ≤ t, S = Finset.image (fun (i : ℕ) => a + ↑i) (Finset.range len)",
+      "value_typed": "fun {t : ℕ} [NeZero t] (S : Finset (ZMod t)) =>\n  ∃ (a : ZMod t), ∃ len ≤ t, S = Finset.image (fun (i : ℕ) => a + (↑i : ZMod t)) (Finset.range len)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "end1",
+              "type": "E → V"
+            },
+            {
+              "binder": "explicit",
+              "name": "end2",
+              "type": "E → V"
+            },
+            {
+              "binder": "explicit",
+              "name": "loopless",
+              "type": "∀ (e : E), end1 e ≠ end2 e"
+            }
+          ],
+          "name": "PaletteIndexBiregular.Multigraph.mk",
+          "type": "{V : Type u_1} →\n  {E : Type u_2} → (end1 end2 : E → V) → (∀ (e : E), end1 e ≠ end2 e) → PaletteIndexBiregular.Multigraph V E"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "end1",
+          "projection": "PaletteIndexBiregular.Multigraph.end1",
+          "type": "E → V"
+        },
+        {
+          "binder": "explicit",
+          "name": "end2",
+          "projection": "PaletteIndexBiregular.Multigraph.end2",
+          "type": "E → V"
+        },
+        {
+          "binder": "explicit",
+          "name": "loopless",
+          "projection": "PaletteIndexBiregular.Multigraph.loopless",
+          "type": "∀ (e : E), end1 e ≠ end2 e"
+        }
+      ],
+      "kind": "structure",
+      "name": "PaletteIndexBiregular.Multigraph",
+      "type": "Type u_1 → Type u_2 → Type (max u_1 u_2)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.AdjIn",
+      "type": "{V : Type u_1} → {E : Type u_2} → PaletteIndexBiregular.Multigraph V E → Finset E → V → V → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} (G : PaletteIndexBiregular.Multigraph V E) (F : Finset E) (u v : V) =>\n  ∃ e ∈ F, G.end1 e = u ∧ G.end2 e = v ∨ G.end1 e = v ∧ G.end2 e = u"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "len",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "two_le",
+              "type": "2 ≤ len"
+            },
+            {
+              "binder": "explicit",
+              "name": "verts",
+              "type": "Fin len → V"
+            },
+            {
+              "binder": "explicit",
+              "name": "edges",
+              "type": "Fin len → E"
+            },
+            {
+              "binder": "explicit",
+              "name": "verts_inj",
+              "type": "Function.Injective verts"
+            },
+            {
+              "binder": "explicit",
+              "name": "edges_inj",
+              "type": "Function.Injective edges"
+            },
+            {
+              "binder": "explicit",
+              "name": "edges_mem",
+              "type": "∀ (i : Fin len), edges i ∈ F"
+            },
+            {
+              "binder": "explicit",
+              "name": "inc",
+              "type": "∀ (i : Fin len),\n  let j := ⟨(↑i + 1) % len, ⋯⟩;\n  G.end1 (edges i) = verts i ∧ G.end2 (edges i) = verts j ∨ G.end1 (edges i) = verts j ∧ G.end2 (edges i) = verts i",
+              "type_typed": "∀ (i : Fin len),\n  let j := ⟨((↑i : ℕ) + 1) % len, ⋯⟩;\n  G.end1 (edges i) = verts i ∧ G.end2 (edges i) = verts j ∨ G.end1 (edges i) = verts j ∧ G.end2 (edges i) = verts i"
+            }
+          ],
+          "name": "PaletteIndexBiregular.Multigraph.CycleIn.mk",
+          "type": "{V : Type u_1} →\n  {E : Type u_2} →\n    {G : PaletteIndexBiregular.Multigraph V E} →\n      {F : Finset E} →\n        (len : ℕ) →\n          (two_le : 2 ≤ len) →\n            (verts : Fin len → V) →\n              (edges : Fin len → E) →\n                Function.Injective verts →\n                  Function.Injective edges →\n                    (∀ (i : Fin len), edges i ∈ F) →\n                      (∀ (i : Fin len),\n                          let j := ⟨(↑i + 1) % len, ⋯⟩;\n                          G.end1 (edges i) = verts i ∧ G.end2 (edges i) = verts j ∨\n                            G.end1 (edges i) = verts j ∧ G.end2 (edges i) = verts i) →\n                        G.CycleIn F"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "len",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.len",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "two_le",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.two_le",
+          "type": "2 ≤ len"
+        },
+        {
+          "binder": "explicit",
+          "name": "verts",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.verts",
+          "type": "Fin len → V"
+        },
+        {
+          "binder": "explicit",
+          "name": "edges",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.edges",
+          "type": "Fin len → E"
+        },
+        {
+          "binder": "explicit",
+          "name": "verts_inj",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.verts_inj",
+          "type": "Function.Injective verts"
+        },
+        {
+          "binder": "explicit",
+          "name": "edges_inj",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.edges_inj",
+          "type": "Function.Injective edges"
+        },
+        {
+          "binder": "explicit",
+          "name": "edges_mem",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.edges_mem",
+          "type": "∀ (i : Fin len), edges i ∈ F"
+        },
+        {
+          "binder": "explicit",
+          "name": "inc",
+          "projection": "PaletteIndexBiregular.Multigraph.CycleIn.inc",
+          "type": "∀ (i : Fin len),\n  let j := ⟨(↑i + 1) % len, ⋯⟩;\n  G.end1 (edges i) = verts i ∧ G.end2 (edges i) = verts j ∨ G.end1 (edges i) = verts j ∧ G.end2 (edges i) = verts i",
+          "type_typed": "∀ (i : Fin len),\n  let j := ⟨((↑i : ℕ) + 1) % len, ⋯⟩;\n  G.end1 (edges i) = verts i ∧ G.end2 (edges i) = verts j ∨ G.end1 (edges i) = verts j ∧ G.end2 (edges i) = verts i"
+        }
+      ],
+      "kind": "structure",
+      "name": "PaletteIndexBiregular.Multigraph.CycleIn",
+      "type": "{V : Type u_1} → {E : Type u_2} → PaletteIndexBiregular.Multigraph V E → Finset E → Type (max u_1 u_2)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.CycleIn.vertSet",
+      "type": "{V : Type u_1} → {E : Type u_2} → {G : PaletteIndexBiregular.Multigraph V E} → {F : Finset E} → G.CycleIn F → Finset V",
+      "value": "fun {V : Type u_1} {E : Type u_2} {G : PaletteIndexBiregular.Multigraph V E} {F : Finset E} (C : G.CycleIn F) =>\n  Finset.image C.verts Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.HasDisjointCyclesCovering",
+      "type": "{V : Type u_1} → {E : Type u_2} → PaletteIndexBiregular.Multigraph V E → Finset E → Finset V → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} (G : PaletteIndexBiregular.Multigraph V E) (F : Finset E) (S : Finset V) =>\n  ∃ (k : ℕ) (cs : Fin k → G.CycleIn F),\n    (∀ (i j : Fin k), i ≠ j → Disjoint (cs i).vertSet (cs j).vertSet) ∧ ∀ v ∈ S, ∃ (i : Fin k), v ∈ (cs i).vertSet"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.IsBridge",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype E] → PaletteIndexBiregular.Multigraph V E → E → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (e : E) =>\n  ¬G.ReachableIn (Finset.univ.erase e) (G.end1 e) (G.end2 e)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.IsConnected",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype E] → PaletteIndexBiregular.Multigraph V E → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) =>\n  Nonempty V ∧ ∀ (u v : V), G.ReachableIn Finset.univ u v"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.IsCyclicIntervalColoring",
+      "type": "{V : Type u_1} →\n  {E : Type u_2} → [Fintype E] → {t : ℕ} → [NeZero t] → PaletteIndexBiregular.Multigraph V E → (E → ZMod t) → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype E] {t : ℕ} [NeZero t] (G : PaletteIndexBiregular.Multigraph V E)\n    (φ : E → ZMod t) =>\n  G.IsProperColoring φ ∧ ∀ (v : V), PaletteIndexBiregular.IsCyclicInterval (G.palette φ v)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.IsIncident",
+      "type": "{V : Type u_1} → {E : Type u_2} → PaletteIndexBiregular.Multigraph V E → E → V → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} (G : PaletteIndexBiregular.Multigraph V E) (e : E) (v : V) =>\n  G.end1 e = v ∨ G.end2 e = v"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.IsProperColoring",
+      "type": "{V : Type u_1} → {E : Type u_2} → {C : Type u_3} → PaletteIndexBiregular.Multigraph V E → (E → C) → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} {C : Type u_3} (G : PaletteIndexBiregular.Multigraph V E) (φ : E → C) =>\n  ∀ (e₁ e₂ : E), e₁ ≠ e₂ → (∃ (v : V), G.IsIncident e₁ v ∧ G.IsIncident e₂ v) → φ e₁ ≠ φ e₂"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.ReachableIn",
+      "type": "{V : Type u_1} → {E : Type u_2} → PaletteIndexBiregular.Multigraph V E → Finset E → V → V → Prop",
+      "value": "fun {V : Type u_1} {E : Type u_2} (G : PaletteIndexBiregular.Multigraph V E) (F : Finset E) =>\n  Relation.ReflTransGen (G.AdjIn F)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.StubEdge",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype V] → [Fintype E] → PaletteIndexBiregular.Multigraph V E → V → Type u_2",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (v₀ : V) =>\n  { e : E // e ∈ G.nonBridges ∧ G.end1 e ∈ G.bridgeDelComp v₀ ∧ G.end2 e ∈ G.bridgeDelComp v₀ } ⊕\n    { p : E × Bool // p.1 ∈ G.bridges ∧ (if p.2 = true then G.end1 p.1 else G.end2 p.1) ∈ G.bridgeDelComp v₀ }"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.StubVert",
+      "type": "{V : Type u_1} →\n  {E : Type u_2} → [Fintype V] → [Fintype E] → PaletteIndexBiregular.Multigraph V E → V → Type (max u_2 u_1)",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (v₀ : V) =>\n  ↥(G.bridgeDelComp v₀) ⊕\n    { p : E × Bool // p.1 ∈ G.bridges ∧ (if p.2 = true then G.end1 p.1 else G.end2 p.1) ∈ G.bridgeDelComp v₀ }"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.bridgeDelComp",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype V] → [Fintype E] → PaletteIndexBiregular.Multigraph V E → V → Finset V",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (v₀ : V) =>\n  {u : V | G.ReachableIn G.nonBridges v₀ u}"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.bridges",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype E] → PaletteIndexBiregular.Multigraph V E → Finset E",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) =>\n  Finset.filter G.IsBridge Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.deg",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype E] → PaletteIndexBiregular.Multigraph V E → V → ℕ",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (v : V) =>\n  G.subDeg Finset.univ v"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.maxDeg",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype V] → [Fintype E] → PaletteIndexBiregular.Multigraph V E → ℕ",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) =>\n  Finset.univ.sup G.deg"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.nonBridges",
+      "type": "{V : Type u_1} → {E : Type u_2} → [Fintype E] → PaletteIndexBiregular.Multigraph V E → Finset E",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) => Finset.univ \\ G.bridges"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.palette",
+      "type": "{V : Type u_1} →\n  {E : Type u_2} → {C : Type u_3} → [Fintype E] → PaletteIndexBiregular.Multigraph V E → (E → C) → V → Finset C",
+      "value": "fun {V : Type u_1} {E : Type u_2} {C : Type u_3} [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (φ : E → C)\n    (v : V) =>\n  Finset.image φ {e : E | G.IsIncident e v}"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.palettes",
+      "type": "{V : Type u_1} →\n  {E : Type u_2} →\n    {C : Type u_3} → [Fintype V] → [Fintype E] → PaletteIndexBiregular.Multigraph V E → (E → C) → Finset (Finset C)",
+      "value": "fun {V : Type u_1} {E : Type u_2} {C : Type u_3} [Fintype V] [Fintype E] (G : PaletteIndexBiregular.Multigraph V E)\n    (φ : E → C) =>\n  Finset.image (G.palette φ) Finset.univ"
+    },
+    {
+      "equations": [
+        {
+          "name": "PaletteIndexBiregular.Multigraph.stubAugmented.eq_1",
+          "statement": "∀ {V : Type u_1} {E : Type u_2} [inst : Fintype V] [inst_1 : Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (v₀ : V),\n  G.stubAugmented v₀ =\n    {\n      end1 := fun (x : G.StubEdge v₀) =>\n        match x with\n        | Sum.inl e => Sum.inl ⟨G.end1 (↑e : E), ⋯⟩\n        | Sum.inr p => Sum.inl ⟨if (↑p : E × Bool).2 = true then G.end1 (↑p : E × Bool).1 else G.end2 (↑p : E × Bool).1, ⋯⟩,\n      end2 := fun (x : G.StubEdge v₀) =>\n        match x with\n        | Sum.inl e => Sum.inl ⟨G.end2 (↑e : E), ⋯⟩\n        | Sum.inr p => Sum.inr p,\n      loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.stubAugmented",
+      "type": "{V : Type u_1} →\n  {E : Type u_2} →\n    [inst : Fintype V] →\n      [inst_1 : Fintype E] →\n        (G : PaletteIndexBiregular.Multigraph V E) →\n          (v₀ : V) → PaletteIndexBiregular.Multigraph (G.StubVert v₀) (G.StubEdge v₀)",
+      "value": "fun {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (v₀ : V) =>\n  {\n    end1 := fun (x : G.StubEdge v₀) =>\n      match x with\n      | Sum.inl e => Sum.inl ⟨G.end1 ↑e, ⋯⟩\n      | Sum.inr p => Sum.inl ⟨if (↑p).2 = true then G.end1 (↑p).1 else G.end2 (↑p).1, ⋯⟩,\n    end2 := fun (x : G.StubEdge v₀) =>\n      match x with\n      | Sum.inl e => Sum.inl ⟨G.end2 ↑e, ⋯⟩\n      | Sum.inr p => Sum.inr p,\n    loopless := ⋯ }",
+      "value_typed": "fun {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] (G : PaletteIndexBiregular.Multigraph V E) (v₀ : V) =>\n  {\n    end1 := fun (x : G.StubEdge v₀) =>\n      match x with\n      | Sum.inl e => Sum.inl ⟨G.end1 (↑e : E), ⋯⟩\n      | Sum.inr p =>\n        Sum.inl ⟨if (↑p : E × Bool).2 = true then G.end1 (↑p : E × Bool).1 else G.end2 (↑p : E × Bool).1, ⋯⟩,\n    end2 := fun (x : G.StubEdge v₀) =>\n      match x with\n      | Sum.inl e => Sum.inl ⟨G.end2 (↑e : E), ⋯⟩\n      | Sum.inr p => Sum.inr p,\n    loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.Multigraph.subDeg",
+      "type": "{V : Type u_1} → {E : Type u_2} → PaletteIndexBiregular.Multigraph V E → Finset E → V → ℕ",
+      "value": "fun {V : Type u_1} {E : Type u_2} (G : PaletteIndexBiregular.Multigraph V E) (F : Finset E) (v : V) =>\n  {e ∈ F | G.IsIncident e v}.card"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.TutteVert",
+      "type": "Type u_1 → Type u_2 → Type u_3 → Type (max (max u_1 u_3) u_2 u_1)",
+      "value": "fun (X : Type u_1) (Y : Type u_2) (E : Type u_3) => (X ⊕ Y) × Fin 3 ⊕ E × Bool ⊕ X × Fin 2"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.completeBipartite",
+      "type": "(m n : ℕ) → PaletteIndexBiregular.BipMultigraph (Fin m) (Fin n) (Fin m × Fin n)",
+      "value": "fun (m n : ℕ) => { left := fun (e : Fin m × Fin n) => e.1, right := fun (e : Fin m × Fin n) => e.2 }"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.isK2Edge",
+      "type": "{r : ℕ} → ℕ → Fin (2 * r + 1) → Fin (2 * r + 1) → Prop",
+      "value": "fun {r : ℕ} (h : ℕ) (i j : Fin (2 * r + 1)) => ∃ k < h, ↑i = 2 * k ∧ ↑j = 2 * k + 1 ∨ ↑j = 2 * k ∧ ↑i = 2 * k + 1",
+      "value_typed": "fun {r : ℕ} (h : ℕ) (i j : Fin (2 * r + 1)) =>\n  ∃ k < h, (↑i : ℕ) = 2 * k ∧ (↑j : ℕ) = 2 * k + 1 ∨ (↑j : ℕ) = 2 * k ∧ (↑i : ℕ) = 2 * k + 1"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.isOddCycleEdge",
+      "type": "{r : ℕ} → ℕ → Fin (2 * r + 1) → Fin (2 * r + 1) → Prop",
+      "value": "fun {r : ℕ} (h : ℕ) (i j : Fin (2 * r + 1)) =>\n  have m := 2 * r + 1 - 2 * h;\n  2 * h ≤ ↑i ∧ 2 * h ≤ ↑j ∧ (↑j - 2 * h = (↑i - 2 * h + 1) % m ∨ ↑i - 2 * h = (↑j - 2 * h + 1) % m)",
+      "value_typed": "fun {r : ℕ} (h : ℕ) (i j : Fin (2 * r + 1)) =>\n  have m := 2 * r + 1 - 2 * h;\n  2 * h ≤ (↑i : ℕ) ∧\n    2 * h ≤ (↑j : ℕ) ∧ ((↑j : ℕ) - 2 * h = ((↑i : ℕ) - 2 * h + 1) % m ∨ (↑i : ℕ) - 2 * h = ((↑j : ℕ) - 2 * h + 1) % m)"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.perfectMatchings",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → Finset (V → V)",
+      "value": "fun {V : Type u_1} [Fintype V] (H : SimpleGraph V) => {f : V → V | (∀ (v : V), f (f v) = v) ∧ ∀ (v : V), H.Adj v (f v)}"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.tutteGraph",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} → PaletteIndexBiregular.BipMultigraph X Y E → SimpleGraph (PaletteIndexBiregular.TutteVert X Y E)",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E) =>\n  SimpleGraph.fromRel (PaletteIndexBiregular.tutteRel G)"
+    },
+    {
+      "equations": [
+        {
+          "name": "PaletteIndexBiregular.tutteProject.eq_1",
+          "statement": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype E] (f : PaletteIndexBiregular.TutteVert X Y E → PaletteIndexBiregular.TutteVert X Y E), PaletteIndexBiregular.tutteProject f = ({e : E | f (Sum.inr (Sum.inl (e, false))) = Sum.inr (Sum.inl (e, true))}, {x : X | f (Sum.inr (Sum.inr (x, 0))) = Sum.inr (Sum.inr (x, 1))})"
+        }
+      ],
+      "kind": "def",
+      "name": "PaletteIndexBiregular.tutteProject",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} →\n      [Fintype X] →\n        [Fintype E] →\n          (PaletteIndexBiregular.TutteVert X Y E → PaletteIndexBiregular.TutteVert X Y E) → Finset E × Finset X",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype E]\n    (f : PaletteIndexBiregular.TutteVert X Y E → PaletteIndexBiregular.TutteVert X Y E) =>\n  ({e : E | f (Sum.inr (Sum.inl (e, false))) = Sum.inr (Sum.inl (e, true))},\n    {x : X | f (Sum.inr (Sum.inr (x, 0))) = Sum.inr (Sum.inr (x, 1))})"
+    },
+    {
+      "kind": "def",
+      "name": "PaletteIndexBiregular.tutteRel",
+      "type": "{X : Type u_1} →\n  {Y : Type u_2} →\n    {E : Type u_3} →\n      PaletteIndexBiregular.BipMultigraph X Y E →\n        PaletteIndexBiregular.TutteVert X Y E → PaletteIndexBiregular.TutteVert X Y E → Prop",
+      "value": "fun {X : Type u_1} {Y : Type u_2} {E : Type u_3} (G : PaletteIndexBiregular.BipMultigraph X Y E)\n    (x x_1 : PaletteIndexBiregular.TutteVert X Y E) =>\n  match x, x_1 with\n  | Sum.inl (Sum.inl x, snd), Sum.inr (Sum.inl (e, false)) => G.left e = x\n  | Sum.inl (Sum.inl x, snd), Sum.inr (Sum.inr (x', snd_1)) => x = x'\n  | Sum.inl (Sum.inr y, snd), Sum.inr (Sum.inl (e, true)) => G.right e = y\n  | Sum.inr (Sum.inl (e₁, false)), Sum.inr (Sum.inl (e₂, true)) => e₁ = e₂\n  | Sum.inr (Sum.inr (x₁, i₁)), Sum.inr (Sum.inr (x₂, i₂)) => x₁ = x₂ ∧ i₁ ≠ i₂\n  | x, x_2 => False"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "PaletteIndexBiregular.BipMultigraph.HasHalfIntegralStructure",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.BipMultigraph.maxEvenHalfFactor",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.BipMultigraph.paletteIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk.inj",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk.injEq",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.rec",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.maxDeg",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.isOddCycleEdge",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.isOddCycleEdge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod 5"
+      ],
+      "name": "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular 3 5 → (∀ (φ : E → Fin 5), G.IsProperColoring φ → (G.palettes φ).card ≤ 6 → 3 ∣ Fintype.card Y ∧ ((G.palettes φ).card = 5 ∨ (G.palettes φ).card = 6) ∧ ((G.palettes φ).card = 5 → ∃ (σ : Equiv.Perm (Fin 5)), ∀ (i j : Fin 5), i ≠ j → G.missingPairCount φ (σ i) (σ j) = if PaletteIndexBiregular.isK2Edge 1 i j then 2 * (Fintype.card Y / 3) else if PaletteIndexBiregular.isOddCycleEdge 1 i j then Fintype.card Y / 3 else 0) ∧ ((G.palettes φ).card = 6 → ∃ (σ : Equiv.Perm (Fin 5)), (∀ (i j : Fin 5), i ≠ j → G.missingPairCount φ (σ i) (σ j) = if PaletteIndexBiregular.isOddCycleEdge 0 i j then Fintype.card Y / 3 else 0) ∧ G.IsCyclicIntervalColoring fun (e : E) => ↑↑((Equiv.symm σ) (φ e)))) ∧ (∀ (φ : E → ZMod 5), G.IsCyclicIntervalColoring φ → (G.palettes φ).card = 6 ∧ ∀ (a : ZMod 5), {x : X | a ∉ G.paletteL φ x ∧ a + 1 ∉ G.paletteL φ x}.card = Fintype.card Y / 3) ∧ ∀ (φ : E → ZMod 5), G.IsCyclicIntervalColoring φ → ((G.palettes φ).card = G.paletteIndex ↔ ¬G.HasDisjointCycleCoverOfY)",
+      "statement_sha256": "f3eab83beb9bb9ebc128012e3b50adadb46653bacda558ed9f8654ec78942dd4",
+      "statement_typed": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular 3 5 → (∀ (φ : E → Fin 5), G.IsProperColoring φ → (G.palettes φ).card ≤ 6 → 3 ∣ Fintype.card Y ∧ ((G.palettes φ).card = 5 ∨ (G.palettes φ).card = 6) ∧ ((G.palettes φ).card = 5 → ∃ (σ : Equiv.Perm (Fin 5)), ∀ (i j : Fin 5), i ≠ j → G.missingPairCount φ ((σ : Fin 5 → Fin 5) i) ((σ : Fin 5 → Fin 5) j) = if PaletteIndexBiregular.isK2Edge 1 i j then 2 * (Fintype.card Y / 3) else if PaletteIndexBiregular.isOddCycleEdge 1 i j then Fintype.card Y / 3 else 0) ∧ ((G.palettes φ).card = 6 → ∃ (σ : Equiv.Perm (Fin 5)), (∀ (i j : Fin 5), i ≠ j → G.missingPairCount φ ((σ : Fin 5 → Fin 5) i) ((σ : Fin 5 → Fin 5) j) = if PaletteIndexBiregular.isOddCycleEdge 0 i j then Fintype.card Y / 3 else 0) ∧ G.IsCyclicIntervalColoring fun (e : E) => (↑(↑((Equiv.symm σ : Fin 5 → Fin 5) (φ e)) : ℕ) : ZMod 5))) ∧ (∀ (φ : E → ZMod 5), G.IsCyclicIntervalColoring φ → (G.palettes φ).card = 6 ∧ ∀ (a : ZMod 5), {x : X | a ∉ G.paletteL φ x ∧ a + 1 ∉ G.paletteL φ x}.card = Fintype.card Y / 3) ∧ ∀ (φ : E → ZMod 5), G.IsCyclicIntervalColoring φ → ((G.palettes φ).card = G.paletteIndex ↔ ¬G.HasDisjointCycleCoverOfY)"
+    },
+    {
+      "name": "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly",
+      "statement": "(∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular 3 5 → (G.paletteIndex = 5 ↔ ∀ (v₀ : X ⊕ Y), G.toMultigraph.HasDisjointCyclesCovering ({e ∈ G.toMultigraph.nonBridges | G.toMultigraph.end1 e ∈ G.toMultigraph.bridgeDelComp v₀}) ({v ∈ G.toMultigraph.bridgeDelComp v₀ | v.isRight = true})) ∧ (∀ (y : Y), (∀ (e : E), G.right e = y → G.toMultigraph.IsBridge e) → ¬G.toMultigraph.HasDisjointCyclesCovering ({e ∈ G.toMultigraph.nonBridges | G.toMultigraph.end1 e ∈ G.toMultigraph.bridgeDelComp (Sum.inr y)}) ({v ∈ G.toMultigraph.bridgeDelComp (Sum.inr y) | v.isRight = true}) ∧ G.paletteIndex = 6 ∧ ∃ (ψ : G.toMultigraph.StubEdge (Sum.inr y) → ZMod 5), (G.toMultigraph.stubAugmented (Sum.inr y)).IsCyclicIntervalColoring ψ) ∧ (∀ (v₀ : X ⊕ Y), ∃ (ψ : G.toMultigraph.StubEdge v₀ → ZMod 5), (G.toMultigraph.stubAugmented v₀).IsCyclicIntervalColoring ψ) ∧ ∀ (φ : E → Fin 5) (c₁ c₂ : Fin 5), G.IsProperColoring φ → (G.palettes φ).card = 5 → c₁ ≠ c₂ → G.missingPairCount φ c₁ c₂ = 2 * (Fintype.card Y / 3) → ∀ e ∈ G.toMultigraph.bridges, φ e ≠ c₁ ∧ φ e ≠ c₂) ∧ (∃ (G : PaletteIndexBiregular.BipMultigraph (Fin 15) (Fin 9) (Fin 45)), G.IsSimple ∧ G.IsBiregular 3 5 ∧ G.toMultigraph.IsConnected ∧ G.toMultigraph.bridges.card = 1 ∧ G.paletteIndex = 5) ∧ ∀ {V : Type u_4} {E : Type u_5} [inst : Fintype V] [inst_1 : Fintype E] [Nonempty V] (G : PaletteIndexBiregular.Multigraph V E) (t : ℕ) [inst_3 : NeZero t], max 1 G.maxDeg ≤ t → ((∃ (φ : E → ZMod t), G.IsCyclicIntervalColoring φ) ↔ ∀ (v₀ : V), ∃ (ψ : G.StubEdge v₀ → ZMod t), (G.stubAugmented v₀).IsCyclicIntervalColoring ψ)",
+      "statement_sha256": "d8d0227aa89c04a44501b15c26b2627c9c069cd5710f4bd006050baf921e03ab"
+    },
+    {
+      "name": "PaletteIndexBiregular.theorem_1_cyclic_interval_5_coloring_and_mf_subgraph",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular 3 5 → (∃ (M : Finset E) (B : Finset E), G.IsMFSubgraph M B) ∧ (∃ (φ : E → ZMod 5), G.IsCyclicIntervalColoring φ) ∧ 5 ≤ G.paletteIndex ∧ G.paletteIndex ≤ 6",
+      "statement_sha256": "c0c7b046f6fdc7c630810bed21afe329c302ea4b5b6e06bbfed0727755b9ba1e"
+    },
+    {
+      "name": "PaletteIndexBiregular.theorem_2_exact_dichotomy",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular 3 5 → (G.paletteIndex = 5 ∨ G.paletteIndex = 6) ∧ (∃ (φ : E → Fin 5), G.IsProperColoring φ ∧ (G.palettes φ).card = G.paletteIndex) ∧ (G.paletteIndex = 5 ↔ ∃ (φ : E → Fin 5), G.IsProperColoring φ ∧ (G.palettes φ).card = 5) ∧ (G.paletteIndex = 5 ↔ G.HasSpanningEvenCover) ∧ (G.paletteIndex = 5 ↔ G.HasDisjointCycleCoverOfY) ∧ (G.paletteIndex = 5 ↔ G.HasSpanningRegularPlus 2) ∧ (G.paletteIndex = 5 ↔ ∀ (S T : Finset (X ⊕ Y)), Disjoint S T → G.cutEdges S T + G.qOdd S T ≤ 2 * S.card + 3 * T.card)",
+      "statement_sha256": "7143a8fe7ea572048907fc195a88bfb6511364e915b4328105fe13b754cb0372"
+    },
+    {
+      "name": "PaletteIndexBiregular.theorem_2_infinite_bridge_family",
+      "statement": "∀ (t : ℕ), ∃ (G : PaletteIndexBiregular.BipMultigraph (Fin (215 + 5 * t)) (Fin (129 + 3 * t)) (Fin (645 + 15 * t))), G.IsSimple ∧ G.IsBiregular 3 5 ∧ G.toMultigraph.IsConnected ∧ G.toMultigraph.bridges.card = 5 ∧ (∀ e₁ ∈ G.toMultigraph.bridges, ∀ e₂ ∈ G.toMultigraph.bridges, e₁ ≠ e₂ → G.left e₁ ≠ G.left e₂ ∧ G.right e₁ ≠ G.right e₂) ∧ G.paletteIndex = 6",
+      "statement_sha256": "afc8f486a001098d5804c7a307ad37b7c899c0d456dda73a1bd4fac68b556ad3"
+    },
+    {
+      "name": "PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound",
+      "statement": "∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular 3 5 → Fintype.card (PaletteIndexBiregular.TutteVert X Y E) = 8 * (Fintype.card X + Fintype.card Y) ∧ (G.paletteIndex = 5 ↔ (PaletteIndexBiregular.perfectMatchings (PaletteIndexBiregular.tutteGraph G)).Nonempty) ∧ (∀ f ∈ PaletteIndexBiregular.perfectMatchings (PaletteIndexBiregular.tutteGraph G), (∀ (y : Y), G.subDegR (PaletteIndexBiregular.tutteProject f).1 y = 2) ∧ ∀ (x : X), (G.subDegL (PaletteIndexBiregular.tutteProject f).1 x + if x ∈ (PaletteIndexBiregular.tutteProject f).2 then 2 else 0) = 2) ∧ (∀ (F : Finset E) (L : Finset X), (∀ (y : Y), G.subDegR F y = 2) → (∀ (x : X), (G.subDegL F x + if x ∈ L then 2 else 0) = 2) → {f ∈ PaletteIndexBiregular.perfectMatchings (PaletteIndexBiregular.tutteGraph G) | PaletteIndexBiregular.tutteProject f = (F, L)}.card = 6 ^ (Fintype.card X + Fintype.card Y)) ∧ ∀ (M : Finset E), G.IsAdmissibleMatching35 M → G.potential35 M ≤ 4 * Fintype.card Y",
+      "statement_sha256": "801d2ac8167c5cf695a0ed077406736467eef5f10a5991909704296975f4f124"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ZMod (2 * r + 1)"
+      ],
+      "name": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+      "statement": "(∀ (r : ℕ),\n    2 ≤ r →\n      ∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E),\n        G.IsBiregular (2 * r - 1) (2 * r + 1) →\n          have h := G.maxEvenHalfFactor r;\n          h ≤ r - 1 ∧ (h = 0 ↔ ¬G.HasDisjointCycleCoverOfY) ∧ ∀ (φ : E → Fin (2 * r + 1)), G.IsProperColoring φ → 2 * r + 2 - h ≤ (G.palettes φ).card ∧ r + 3 ≤ (G.palettes φ).card ∧ ((G.palettes φ).card = 2 * r + 2 - h → 2 * r - 1 ∣ Fintype.card Y ∧ ∃ (σ : Equiv.Perm (Fin (2 * r + 1))), (∀ (i j : Fin (2 * r + 1)), i ≠ j → G.missingPairCount φ (σ i) (σ j) = if PaletteIndexBiregular.isK2Edge h i j then 2 * (Fintype.card Y / (2 * r - 1)) else if PaletteIndexBiregular.isOddCycleEdge h i j then Fintype.card Y / (2 * r - 1) else 0) ∧ (h = 0 → G.IsCyclicIntervalColoring fun (e : E) => ↑↑((Equiv.symm σ) (φ e))))) ∧\n  (∀ {X : Type u_4} {Y : Type u_5} {E : Type u_6} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), (G.IsBiregular 3 5 → 5 ≤ G.paletteIndex) ∧ (G.IsBiregular 5 7 → 6 ≤ G.paletteIndex) ∧ (G.IsBiregular 7 9 → 6 ≤ G.paletteIndex)) ∧ ∃ (G : PaletteIndexBiregular.BipMultigraph (Fin 18) (Fin 14) (Fin 126)), G.IsSimple ∧ G.IsBiregular 7 9 ∧ G.toMultigraph.IsConnected ∧ (∃ (φ : Fin 126 → Fin 13), G.IsProperColoring φ ∧ (G.palettes φ).card = 6) ∧ G.paletteIndex = 6",
+      "statement_sha256": "a5cdfe975ee4a70a0b51755f38c3e737af2c6dcee02d5c6f3a98c388f1d84460",
+      "statement_typed": "(∀ (r : ℕ),\n    2 ≤ r →\n      ∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E),\n        G.IsBiregular (2 * r - 1) (2 * r + 1) →\n          have h := G.maxEvenHalfFactor r;\n          h ≤ r - 1 ∧ (h = 0 ↔ ¬G.HasDisjointCycleCoverOfY) ∧ ∀ (φ : E → Fin (2 * r + 1)), G.IsProperColoring φ → 2 * r + 2 - h ≤ (G.palettes φ).card ∧ r + 3 ≤ (G.palettes φ).card ∧ ((G.palettes φ).card = 2 * r + 2 - h → 2 * r - 1 ∣ Fintype.card Y ∧ ∃ (σ : Equiv.Perm (Fin (2 * r + 1))), (∀ (i j : Fin (2 * r + 1)), i ≠ j → G.missingPairCount φ ((σ : Fin (2 * r + 1) → Fin (2 * r + 1)) i) ((σ : Fin (2 * r + 1) → Fin (2 * r + 1)) j) = if PaletteIndexBiregular.isK2Edge h i j then 2 * (Fintype.card Y / (2 * r - 1)) else if PaletteIndexBiregular.isOddCycleEdge h i j then Fintype.card Y / (2 * r - 1) else 0) ∧ (h = 0 → G.IsCyclicIntervalColoring fun (e : E) => (↑(↑((Equiv.symm σ : Fin (2 * r + 1) → Fin (2 * r + 1)) (φ e)) : ℕ) : ZMod (2 * r + 1))))) ∧\n  (∀ {X : Type u_4} {Y : Type u_5} {E : Type u_6} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), (G.IsBiregular 3 5 → 5 ≤ G.paletteIndex) ∧ (G.IsBiregular 5 7 → 6 ≤ G.paletteIndex) ∧ (G.IsBiregular 7 9 → 6 ≤ G.paletteIndex)) ∧ ∃ (G : PaletteIndexBiregular.BipMultigraph (Fin 18) (Fin 14) (Fin 126)), G.IsSimple ∧ G.IsBiregular 7 9 ∧ G.toMultigraph.IsConnected ∧ (∃ (φ : Fin 126 → Fin 13), G.IsProperColoring φ ∧ (G.palettes φ).card = 6) ∧ G.paletteIndex = 6"
+    },
+    {
+      "name": "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound",
+      "statement": "(∀ (r : ℕ), 2 ≤ r → ∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [Fintype X] [Fintype Y] [inst : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular (2 * r - 1) (2 * r + 1) → ((∃ (φ : E → ZMod (2 * r + 1)), G.IsCyclicIntervalColoring φ) ↔ G.HasMultiLayerDecomp r)) ∧ ∀ (r : ℕ), r = 3 ∨ r = 4 → ∀ {X : Type u_4} {Y : Type u_5} {E : Type u_6} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsSimple → G.IsBiregular (2 * r - 1) (2 * r + 1) → (∃ (M : Finset E) (H₁ : Finset E), G.IsMatching M ∧ G.SaturatesY M ∧ Disjoint M H₁ ∧ (∀ (y : Y), G.subDegR H₁ y = 2) ∧ (∀ (x : X), ¬G.CoversLeft M x → G.subDegL H₁ x = 1) ∧ ∀ (x : X), G.CoversLeft M x → G.subDegL H₁ x = 1 ∨ G.subDegL H₁ x = 2) ∧ G.paletteIndex ≤ 3 * r",
+      "statement_sha256": "57ec7d83ca275cb828449b285997af5f48f21ba9a6155e4adcbc6e5737e688f7"
+    },
+    {
+      "name": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+      "statement": "(∀ (a k : ℕ), 1 ≤ a → 2 ≤ k → ∀ {X : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular a (k * a) → G.paletteIndex ≠ k + 2 ∧ (G.paletteIndex = k + 1 ↔ G.HasRegularKPartition a k) ∧ (¬G.HasRegularKPartition a k → k + 3 ≤ G.paletteIndex)) ∧\n  (∀ (t : ℕ), 1 ≤ t → Odd t → ∃ (G : PaletteIndexBiregular.BipMultigraph (Fin (12 * t)) (Fin (6 * t)) (Fin (36 * t * t))), G.IsSimple ∧ G.IsBiregular (3 * t) (6 * t) ∧ G.toMultigraph.IsConnected ∧ G.paletteIndex = 5) ∧\n    (∀ (a b : ℕ),\n        1 ≤ a →\n          a < b →\n            ¬a ∣ b →\n              have k := (b + a - 1) / a;\n              ∀ {X : Type u_4} {Y : Type u_5} {E : Type u_6} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular a b → k + 2 ≤ G.paletteIndex ∧ (¬a ∣ 2 * b → k + 3 ≤ G.paletteIndex)) ∧\n      (∀ (s k : ℕ), 1 ≤ s → 2 ≤ k → ∀ {X : Type u_7} {Y : Type u_8} {E : Type u_9} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype E] (G : PaletteIndexBiregular.BipMultigraph X Y E), G.IsBiregular (2 * s) ((2 * k - 1) * s) → (G.paletteIndex = k + 2 ↔ G.HasHalfIntegralStructure s k)) ∧\n        ∀ (s k : ℕ),\n          1 ≤ s →\n            2 ≤ k →\n              have K := PaletteIndexBiregular.completeBipartite ((2 * k - 1) * s) (2 * s);\n              (∃ (Xpart : Fin (k - 2) → Finset (Fin ((2 * k - 1) * s))), (∀ (i j : Fin (k - 2)), i ≠ j → Disjoint (Xpart i) (Xpart j)) ∧ (∀ (i : Fin (k - 2)), K.IsRegularSubPart (2 * s) (Xpart i)) ∧ K.HasStructureH1 s (Finset.univ \\ Finset.univ.biUnion Xpart)) ∧ (∃ (Xpart : Fin (k - 2) → Finset (Fin ((2 * k - 1) * s))), (∀ (i j : Fin (k - 2)), i ≠ j → Disjoint (Xpart i) (Xpart j)) ∧ (∀ (i : Fin (k - 2)), K.IsRegularSubPart (2 * s) (Xpart i)) ∧ K.HasStructureH2 s (Finset.univ \\ Finset.univ.biUnion Xpart)) ∧ K.paletteIndex = k + 2",
+      "statement_sha256": "0b7dd6a48a7ee3104328693a66338d555a5a5ce4e77a3e43cb8e1478ffac9931"
+    }
+  ]
+}

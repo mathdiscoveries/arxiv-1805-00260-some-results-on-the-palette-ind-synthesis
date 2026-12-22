@@ -1,0 +1,170 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "bc907a6e34fad10354496290ab288fdc6b0560dc2e5d324204569af72042544a",
+    "lake-manifest.json": "d04ab4d6deb4c4d14fcc979f88e1481e437264659409259635323dd8c0019efc",
+    "lakefile.toml": "73cf5d9829a330cf907936e167ccf5adb129f4bb80deb171c696697010c59d9a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "53166d744ccfb555f49f93839461bedd5dd64ac37192254e3100b25fddd2c271",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PaletteIndexBiregular.BipMultigraph.HasHalfIntegralStructure",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.BipMultigraph.maxEvenHalfFactor",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.BipMultigraph.paletteIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk.inj",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk.injEq",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.rec",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.Multigraph.maxDeg",
+        "details": [
+          "Finset.sup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.isOddCycleEdge",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.isOddCycleEdge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality": "∃ (X : Type u_1) (Y : Type u_2) (E : Type u_3) (inst : Fintype X) (inst : Fintype Y) (inst : Fintype E) (G : PaletteIndexBiregular.BipMultigraph X Y E) (_ : G.IsBiregular 3 5), True",
+      "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly": "True",
+      "PaletteIndexBiregular.theorem_1_cyclic_interval_5_coloring_and_mf_subgraph": "∃ (X : Type u_1) (Y : Type u_2) (E : Type u_3) (inst : Fintype X) (inst : Fintype Y) (inst : Fintype E) (G : PaletteIndexBiregular.BipMultigraph X Y E) (_ : G.IsBiregular 3 5), True",
+      "PaletteIndexBiregular.theorem_2_exact_dichotomy": "∃ (X : Type u_1) (Y : Type u_2) (E : Type u_3) (inst : Fintype X) (inst : Fintype Y) (inst : Fintype E) (G : PaletteIndexBiregular.BipMultigraph X Y E) (_ : G.IsBiregular 3 5), True",
+      "PaletteIndexBiregular.theorem_2_infinite_bridge_family": "∃ (t : ℕ), True",
+      "PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound": "∃ (X : Type u_1) (Y : Type u_2) (E : Type u_3) (inst : Fintype X) (inst : Fintype Y) (inst : Fintype E) (G : PaletteIndexBiregular.BipMultigraph X Y E) (_ : G.IsBiregular 3 5), True",
+      "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation": "True",
+      "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound": "True",
+      "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality": "f3eab83beb9bb9ebc128012e3b50adadb46653bacda558ed9f8654ec78942dd4",
+      "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly": "d8d0227aa89c04a44501b15c26b2627c9c069cd5710f4bd006050baf921e03ab",
+      "PaletteIndexBiregular.theorem_1_cyclic_interval_5_coloring_and_mf_subgraph": "c0c7b046f6fdc7c630810bed21afe329c302ea4b5b6e06bbfed0727755b9ba1e",
+      "PaletteIndexBiregular.theorem_2_exact_dichotomy": "7143a8fe7ea572048907fc195a88bfb6511364e915b4328105fe13b754cb0372",
+      "PaletteIndexBiregular.theorem_2_infinite_bridge_family": "afc8f486a001098d5804c7a307ad37b7c899c0d456dda73a1bd4fac68b556ad3",
+      "PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound": "801d2ac8167c5cf695a0ed077406736467eef5f10a5991909704296975f4f124",
+      "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation": "a5cdfe975ee4a70a0b51755f38c3e737af2c6dcee02d5c6f3a98c388f1d84460",
+      "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound": "57ec7d83ca275cb828449b285997af5f48f21ba9a6155e4adcbc6e5737e688f7",
+      "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification": "0b7dd6a48a7ee3104328693a66338d555a5a5ce4e77a3e43cb8e1478ffac9931"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PaletteIndexBiregular"
+}

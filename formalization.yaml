@@ -1,0 +1,297 @@
+version: v0.4
+project:
+  name: Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs
+  description: A vertex palette is the set of colors on its incident edges. Every finite nonempty (3,5)-biregular bipartite multigraph has a cyclic
+    interval five-coloring. Five colors also suffice to minimize the number of palettes. The minimum is five exactly when pairwise disjoint cycles
+    cover the degree-five side, and six otherwise. We characterize cyclic interval colorings for degrees 2r−1 and 2r+1, separate fixed and unrestricted
+    color budgets at (7,9), and classify the first attainable palette counts at integral and half-integral degree ratios. The Lean 4 package proves
+    nine of ten assessed claims, covering all nine compared statements. Polynomial running time remains unformalized. AI systems developed the
+    proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1805-00260-some-results-on-the-palette-ind-synthesis
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05C70
+  - 05C40
+sources:
+- title: Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs
+  authors:
+  - Tyler B. Hughes
+  id: https://mathdiscoveries.org/results/arxiv-1805-00260-some-results-on-the-palette-ind-synthesis
+  type: paper
+  location: https://mathdiscoveries.org/results/arxiv-1805-00260-some-results-on-the-palette-ind-synthesis
+  relationship: formalizes
+  author_endorsement: participated
+  note: Companion mathematical account for the nine compared statements. No human mathematician has yet refereed the proof.
+- title: Some results on the palette index of graphs
+  authors:
+  - Carl Johan Casselgren
+  - Petros A. Petrosyan
+  id: https://arxiv.org/abs/1805.00260
+  type: paper
+  location: arXiv:1805.00260v4 (2018); Discrete Mathematics & Theoretical Computer Science 21(3), 2019, doi:10.23638/DMTCS-21-3-11
+  relationship: background
+  author_endorsement: not-contacted
+  note: Background for palette index or interval edge coloring. The Lean proofs use no unproved result from this reference.
+- title: On the Palette Index of Bipartite Graphs
+  authors:
+  - Petros A. Petrosyan
+  id: https://csit.am/2017/Proceedings/DMCA/DMCA13.pdf
+  type: paper
+  location: CSIT 2017 Proceedings, DMCA13 (2017)
+  relationship: background
+  author_endorsement: not-contacted
+  note: Background for palette index or interval edge coloring. The Lean proofs use no unproved result from this reference.
+- title: On interval and cyclic interval edge colorings of (3,5)-biregular graphs
+  authors:
+  - Carl Johan Casselgren
+  - Petros A. Petrosyan
+  - Bjarne Toft
+  id: https://doi.org/10.1016/j.disc.2016.09.020
+  type: paper
+  location: Discrete Mathematics 340(11), 2017, pp. 2678-2687, doi:10.1016/j.disc.2016.09.020
+  relationship: background
+  author_endorsement: not-contacted
+  note: Background for palette index or interval edge coloring. The Lean proofs use no unproved result from this reference.
+- title: Some Results on Cyclic Interval Edge Colorings of Graphs
+  authors:
+  - Armen S. Asratian
+  - Carl Johan Casselgren
+  - Petros A. Petrosyan
+  id: https://arxiv.org/abs/1606.09389
+  type: paper
+  location: arXiv:1606.09389v2 (2016), Journal of Graph Theory 87 (2018), 239-252, doi:10.1002/jgt.22154
+  relationship: background
+  author_endorsement: not-contacted
+  note: Background for palette index or interval edge coloring. The Lean proofs use no unproved result from this reference.
+- title: A note on one-sided interval edge colorings of bipartite graphs
+  authors:
+  - Carl Johan Casselgren
+  id: https://www.sciencedirect.com/science/article/pii/S0012365X21004039
+  type: paper
+  location: Discrete Mathematics 345 (2022), S0012365X21004039
+  relationship: background
+  author_endorsement: not-contacted
+  note: Background for palette index or interval edge coloring. The Lean proofs use no unproved result from this reference.
+- title: Two results on the palette index of graphs
+  authors:
+  - Khachik S. Smbatyan
+  id: https://doi.org/10.46991/pysu:a/2021.55.1.036
+  type: paper
+  location: https://doi.org/10.46991/pysu:a/2021.55.1.036
+  relationship: background
+  author_endorsement: not-contacted
+- title: The palette-index bound for biregular graphs
+  authors:
+  - MathDB
+  id: https://mathdb.com/p/t33b65e02d45/the-palette-index-bound-for-biregular-graphs
+  type: web discussion
+  location: https://mathdb.com/p/t33b65e02d45/the-palette-index-bound-for-biregular-graphs
+  relationship: background
+  author_endorsement: not-contacted
+- title: Paths, Trees, and Flowers
+  authors:
+  - Jack Edmonds
+  id: https://doi.org/10.4153/CJM-1965-045-4
+  type: paper
+  location: Canadian Journal of Mathematics 17 (1965), 449–467
+  relationship: background
+  author_endorsement: not-contacted
+  note: Pages 451–452 bound the cost of maximum matching in the written running time argument.
+- title: Cut-edges and regular factors in regular graphs of odd degree
+  authors:
+  - Alexandr V. Kostochka
+  - André Raspaud
+  - Bjarne Toft
+  - Douglas B. West
+  - Dara Zirlin
+  id: https://doi.org/10.1007/s00373-020-02242-0
+  type: paper
+  location: Graphs and Combinatorics 37 (2021), 199–207. Theorem 1.4 in arXiv:1806.05347.
+  relationship: background
+  author_endorsement: not-contacted
+  note: The paper uses the Belck and Tutte factor criterion. Lean proves the required specialization.
+- title: On the Palette Index of Complete Bipartite Graphs
+  authors:
+  - Mirko Horňák
+  - Juraj Hudák
+  id: https://doi.org/10.7151/dmgt.2015
+  type: paper
+  location: Discussiones Mathematicae Graph Theory 38(2) (2018), 463-476, doi:10.7151/dmgt.2015
+  relationship: background
+  author_endorsement: not-contacted
+  note: Search record only. The original text was not checked and supplies no proof step.
+- title: On the palette index of graphs having a spanning star
+  authors:
+  - Aghasi B. Ghazaryan
+  - Petros A. Petrosyan
+  id: https://doi.org/10.46991/pysu:a/2022.56.3.085
+  type: paper
+  location: https://doi.org/10.46991/pysu:a/2022.56.3.085
+  relationship: background
+  author_endorsement: not-contacted
+  note: Search record only. The original text was not checked and supplies no proof step.
+- title: On Interval Edge Colorings of Biregular Bipartite Graphs With Small Vertex Degrees
+  authors:
+  - Carl Johan Casselgren
+  - Bjarne Toft
+  id: https://doi.org/10.1002/jgt.21841
+  type: paper
+  location: https://doi.org/10.1002/jgt.21841
+  relationship: background
+  author_endorsement: not-contacted
+  note: Search record only. The original text was not checked and supplies no proof step.
+- title: Die Theorie der regulären graphs
+  authors:
+  - Julius Petersen
+  id: https://doi.org/10.1007/BF02392606
+  type: paper
+  location: Acta Mathematica 15 (1891), 193-220, doi:10.1007/BF02392606
+  relationship: background
+  author_endorsement: not-contacted
+  note: Search record only. The original text was not checked and supplies no proof step.
+- title: Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre
+  authors:
+  - Dénes König
+  id: https://doi.org/10.1007/BF01456961
+  type: paper
+  location: Mathematische Annalen 77 (1916), 453-465, doi:10.1007/BF01456961
+  relationship: background
+  author_endorsement: not-contacted
+  note: Search record only. The original text was not checked and supplies no proof step.
+- title: Minimum Number of Palettes in Edge Colorings
+  authors:
+  - Mirko Horňák
+  - Rafał Kalinowski
+  - Mariusz Meszka
+  - Mariusz Woźniak
+  id: https://doi.org/10.1007/s00373-013-1298-8
+  type: paper
+  location: Graphs and Combinatorics 30 (2014), 619–626
+  relationship: background
+  author_endorsement: not-contacted
+  note: Introduction of palette index and connected cubic graph dichotomy. No formal proof relies on this article.
+- title: Edge-colorings of 4-regular graphs with the minimum number of palettes
+  authors:
+  - Simona Bonvicini
+  - Giuseppe Mazzuoccolo
+  id: https://doi.org/10.1007/s00373-015-1658-7
+  type: paper
+  location: Graphs and Combinatorics 32 (2016), 1293–1311
+  relationship: background
+  author_endorsement: not-contacted
+  note: Relation to cycle decompositions and even factors in regular graphs of degree four. No formal proof relies on this article.
+- title: A Characterization of Graphs with Small Palette Index
+  authors:
+  - Domenico Labbate
+  - Davide Mattiolo
+  - Giuseppe Mazzuoccolo
+  - Federico Romaniello
+  - Gloria Tabarelli
+  id: https://doi.org/10.3390/sym15010154
+  type: paper
+  location: Symmetry 15 (2023), article 154
+  relationship: background
+  author_endorsement: not-contacted
+  note: Decomposition into regular subgraphs for palette index at most three. No formal proof relies on this article.
+- title: A Short Proof of the Factor Theorem for Finite Graphs
+  authors:
+  - W. T. Tutte
+  id: https://doi.org/10.4153/CJM-1954-033-3
+  type: paper
+  location: Canadian Journal of Mathematics 6 (1954), 347–352
+  relationship: background
+  author_endorsement: not-contacted
+  note: Tutte's reduction from prescribed degrees to perfect matchings, specialized to degree two with distinct incidences for the two ends of
+    each loop.
+related_formalizations: []
+status:
+  scope: Solution.lean imports the proofs of all nine comparison statements from PaletteIndexBiregular. The library and Solution.lean contain
+    zero sorry and zero native_decide. Challenge.lean intentionally has nine sorry placeholders for comparison. PaletteIndexBiregular/Verify.lean
+    checks the explicitly queried theorems, including all nine compared theorems. Independent Palomar Comparator verification remains a separate
+    submission step. Nine of ten assessed claims have Lean proofs. The tenth, polynomial running time, remains unformalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: AI systems
+    tool_setup: Lean 4 and Mathlib with cloud kernel checks. Google and OpenAI models contributed to the specification. OpenAI completed the proofs.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local machine and cloud build VM
+    prompting_notes: Human-directed automated mathematical research and Lean formalization. Raw session transcripts are outside the archive.
+  - method: agent
+    models: []
+    framework: AI systems (statement fidelity)
+    tool_setup: Automated statement-fidelity assessment recorded in fidelity.json.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: cloud API
+    prompting_notes: The assessment checks the correspondence between the Lean statements and the mathematical claims. It does not certify novelty.
+  spend_usd: not tracked
+  notes: The human author selected the problem scope and operated the workflow. AI systems carried out the mathematical research and Lean formalization.
+    Lean 4 kernel checking uses lake build and the explicit axiom queries in PaletteIndexBiregular/Verify.lean. Separate Palomar Comparator verification
+    remains pending. An earlier AI system session worked on proof repairs with the definitions, theorem statements and informal source files fixed.
+    No human mathematician has yet refereed the proof. Specific AI model identities and versions for earlier repair work are unrecorded. The human
+    author selected the scope and operated the workflow. AI systems developed and checked the mathematics and wrote the Lean proofs.
+alignment:
+  namespace: PaletteIndexBiregular
+  theorems:
+  - name: theorem_1_cyclic_interval_5_coloring_and_mf_subgraph
+    informal: Every finite nonempty (3,5)-biregular bipartite multigraph admits an MF-subgraph and a cyclic interval five-coloring. Its palette
+      index is five or six.
+  - name: theorem_2_exact_dichotomy
+    informal: Five colors suffice to attain the index. Index five is equivalent to a disjoint cycle cover of the degree-five side, a spanning
+      even cover, a 2-factor after adding loops on the degree-three side, and the stated parity cut condition.
+  - name: theorem_2_infinite_bridge_family
+    informal: For every natural t, a connected simple (3,5)-biregular bipartite graph on 344 + 8t vertices has five vertex-disjoint bridges and
+      index six.
+  - name: theorem_2_tutte_reduction_and_potential_bound
+    informal: For (3,5), Tutte's construction on the graph with one loop added at each degree-three vertex has eight vertices per original vertex.
+      Every perfect matching projects to a 2-factor. Each 2-factor has exactly 6 to the power of the original vertex count matching preimages.
+      The matching potential is at most four times the size of the degree-five side.
+  - name: corollary_2_1_support_classification_and_cyclic_optimality
+    informal: For five colors and at most six palettes the missing pairs form either a disjoint edge and triangle or a five-cycle with specified
+      multiplicities. A cyclic interval five-coloring attains the index exactly when no disjoint cycle cover of the degree-five side exists.
+  - name: corollary_2_2_bridge_localization_and_assembly
+    informal: Deleting bridges localizes the cycle-cover test. For a nonempty loopless multigraph and t at least one and at least the maximum
+      degree, cyclic interval t-colorability is equivalent to colorability of every component with bridge ends restored as pendant edges. The
+      two local tests can differ.
+  - name: theorem_3_multilayer_and_first_layer_3r_bound
+    informal: For r ≥ 2, a cyclic interval (2r+1)-coloring of a (2r−1,2r+1)-biregular multigraph is equivalent to the specified layer decomposition.
+      For simple graphs at r = 3 or 4 the first layer gives index at most 3r.
+  - name: theorem_3_factor_lower_bound_and_r4_separation
+    informal: For r ≥ 2 and a finite nonempty (2r−1,2r+1)-biregular bipartite multigraph, let h be the largest half-degree of a spanning even
+      regular subgraph after loop addition. Every proper (2r+1)-coloring has at least 2r+2−h ≥ r+3 palettes, with the stated equality constraints.
+      The unrestricted bounds are five at (3,5) and six at (5,7) and (7,9). A 32-vertex (7,9) example attains six using 13 colors.
+  - name: theorem_4_universal_palette_index_gap_and_classification
+    informal: For a finite nonempty (a,b)-biregular bipartite multigraph with 1 ≤ a < b put k = ⌈b/a⌉. At integral ratios the index skips k+2,
+      with k+1 characterized by a regular partition. At ratio two, connected simple (3t,6t)-biregular examples attain k+3 = 5 for every positive
+      odd t. At nonintegral ratios the lower bound is k+2, rising to k+3 unless twice the ratio is integral. Two residual structures characterize
+      equality at half-integral ratios.
+acknowledgements: Built on Lean 4 and Mathlib.
+fidelity:
+  divergences: All nine compared statements cover combinatorial results. The separate polynomial running time claim has no corresponding Lean
+    theorem. The library proves the local cut tests and bounds on improving exchanges.
+review:
+  status: agent-reviewed
+  reviewers:
+  - AI systems (automated statement-fidelity assessment)
+  notes: An automated statement-fidelity assessment compared the nine formal theorem statements and definitions in Challenge.lean against the
+    informal mathematical claims. A blind back-translation and a second automated statement comparison checked their hypotheses, witnesses and
+    conclusions, including the cycle convention and the unrestricted color budget. The assessment found nine exact claims out of ten assessed.
+    Polynomial running time remains outside Lean. The Lean kernel checked the proofs. Independent Palomar comparison remains pending.

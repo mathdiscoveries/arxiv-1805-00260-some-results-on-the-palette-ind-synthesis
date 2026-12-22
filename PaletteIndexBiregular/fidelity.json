@@ -1,0 +1,207 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "5aa3715cbaf39237b65ecea37919746bb273bd3e55d8337027162a38836f6b8c",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 232,
+    "specification_definitions": 69,
+    "compared_theorems": 9,
+    "supporting": 223,
+    "note": "Verify.lean has 232 #print axioms queries: the 9 compared theorems and 223 supporting theorems and lemmas. Not every declaration is queried. The private lemmas memFiltered and memMapped (Theorem1.lean) and table_filter (Theorem3.lean) have no standalone query, and neither do the definitions, structures and abbreviations. Sanity.lean is not queried in Verify.lean either; the receipt records axioms for 137 of its theorems separately, all within propext, Classical.choice and Quot.sound. Challenge.lean declares 69 definitions, structures and abbreviations; the packet lists 68 of them because paletteR is not used by a compared statement, and the receipt's comparator count of 84 differs from both. No Lean build was run for this file: kernel acceptance and axiom results are taken from receipt.json, which stores a hash of the Verify.lean axiom output rather than its text."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "Every finite nonempty (3, 5)-biregular bipartite loopless multigraph G = (X, Y) (connectivity not assumed) admits an MF-subgraph (M, B) and a cyclic interval 5-coloring; consequently 5 <= š(G) <= 6 = 1 + max{3, 5} without any connectivity or bridge assumptions (resolving Casselgren-Toft Conjecture 1.3 and Casselgren-Petrosyan Conjecture 1.4 at (3, 5)).",
+      "lean_theorem": "PaletteIndexBiregular.theorem_1_cyclic_interval_5_coloring_and_mf_subgraph",
+      "lean_statement_sha256": "c0c7b046f6fdc7c630810bed21afe329c302ea4b5b6e06bbfed0727755b9ba1e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PaletteIndexBiregular.Sanity.biregular35_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For every finite nonempty (3, 5)-biregular bipartite loopless multigraph G = (X, Y) (connectivity not assumed), š(G) in {5, 6} over all finite color budgets, some proper 5-edge-coloring attains š(G) distinct palettes, and the following conditions are equivalent: (i) š(G) = 5; (ii) G admits a proper 5-edge-coloring with 5 distinct palettes; (iii-a) G contains a spanning even subgraph F with d_F(y) = 2 for all y in Y and d_F(x) in {0, 2} for all x in X; (iii-b) G contains pairwise vertex-disjoint cycles (allowing parallel-edge 2-cycles) whose vertex union covers Y; (iii-c) the 5-regular looped multigraph G^+ (adding one loop at each x in X) has a spanning 2-regular subgraph (2-factor); and (iv) for all disjoint S, T subseteq V(G), 2|S| + 3|T| >= e_G(S, T) + q_odd(S, T).",
+      "lean_theorem": "PaletteIndexBiregular.theorem_2_exact_dichotomy",
+      "lean_statement_sha256": "7143a8fe7ea572048907fc195a88bfb6511364e915b4328105fe13b754cb0372",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PaletteIndexBiregular.Sanity.biregular35_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "informal_statement": "For every integer t >= 0, there exists a connected simple (3, 5)-biregular bipartite graph G^(t) on 344 + 8t vertices (|X| = 215 + 5t, |Y| = 129 + 3t, |E| = 645 + 15t) having exactly 5 bridges, pairwise vertex-disjoint (so every vertex is incident with at most one bridge), with š(G^(t)) = 6.",
+      "lean_theorem": "PaletteIndexBiregular.theorem_2_infinite_bridge_family",
+      "lean_statement_sha256": "afc8f486a001098d5804c7a307ad37b7c899c0d456dda73a1bd4fac68b556ad3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C4",
+      "informal_statement": "For every finite nonempty (3, 5)-biregular bipartite loopless multigraph G = (X, Y), Tutte's simple gadget graph T(G^+) has exact vertex count 8(|X| + |Y|), admits a perfect matching if and only if š(G) = 5, and surjects onto 2-factors of G^+ with exact fiber cardinality 6^(|X| + |Y|) over every 2-factor (F, L); furthermore, every admissible Y-saturating matching M satisfies the convex potential upper bound Phi(M) <= 4|Y| (bounding the number of Phi-decreasing exchanges in Theorem 1).",
+      "lean_theorem": "PaletteIndexBiregular.theorem_2_tutte_reduction_and_potential_bound",
+      "lean_statement_sha256": "801d2ac8167c5cf695a0ed077406736467eef5f10a5991909704296975f4f124",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PaletteIndexBiregular.Sanity.biregular35_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For every finite nonempty (3, 5)-biregular bipartite loopless multigraph G = (X, Y): (1) every proper 5-edge-coloring phi producing p <= 6 distinct palettes satisfies 3 | |Y| and p in {5, 6}, with missing-pair support graph isomorphic to K_2 + K_3 (multiplicities 2|Y|/3 on the K_2 edge and |Y|/3 on each K_3 edge) when p = 5, and isomorphic to C_5 (multiplicity |Y|/3 on each edge, making phi a cyclic interval 5-coloring up to a single color permutation) when p = 6; (2) every cyclic interval 5-coloring of G produces exact palette count 6 with each of the five cyclic-arc X-palettes occurring at |Y|/3 vertices of X; and (3) a cyclic interval 5-coloring attains š(G) if and only if G admits no collection of pairwise vertex-disjoint cycles (allowing 2-cycles) covering Y.",
+      "lean_theorem": "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality",
+      "lean_statement_sha256": "f3eab83beb9bb9ebc128012e3b50adadb46653bacda558ed9f8654ec78942dd4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PaletteIndexBiregular.Sanity.biregular35_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "informal_statement": "(1) Local Test A: for every finite nonempty (3, 5)-biregular bipartite loopless multigraph G, š(G) = 5 if and only if every connected component H of G - B(G) contains pairwise vertex-disjoint cycles (allowing 2-cycles) covering V(H) cap Y; any isolated high forces š(G) = 6, whereas there exists a connected simple 24-vertex (3, 5)-biregular graph (|X| = 15, |Y| = 9, |E| = 45) with 1 bridge attaining š(G) = 5. (2) Local Test B: for any finite nonempty loopless multigraph G and integer t >= max(1, Delta(G)), G admits a cyclic interval t-coloring if and only if every stub-augmented component H_hat of G - B(G) admits a cyclic interval t-coloring; for every (3, 5)-biregular multigraph and t = 5, every stub-augmented component passes unconditionally. (3) Separation: every isolated high fails Local Test A while its stub-augmented star passes Local Test B, and in any proper 5-edge-coloring of a (3, 5)-biregular multigraph with 5 palettes, no bridge receives either color of the isolated K_2 missing-pair edge.",
+      "lean_theorem": "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly",
+      "lean_statement_sha256": "d8d0227aa89c04a44501b15c26b2627c9c069cd5710f4bd006050baf921e03ab",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C7",
+      "informal_statement": "(1) For every integer r >= 2, a finite nonempty (2r - 1, 2r + 1)-biregular bipartite loopless multigraph G admits a cyclic interval (2r + 1)-coloring if and only if E(G) admits the multi-layer partition E(G) = M + E(H_1) + ... + E(H_r) with vertex partition X = W_0 + W_1 + ... + W_r (W_0 = X \\ V(M)) satisfying the exact layer degree conditions of Theorem 3(1). (2) For r in {3, 4}, every finite nonempty simple (2r - 1, 2r + 1)-biregular graph G admits a Y-saturating matching M and a spanning subgraph H_1 of G - M with d_{H_1}(y) = 2 on Y, d_{H_1}(x) = 1 on X \\ V(M), and d_{H_1}(x) in {1, 2} on X cap V(M), yielding š(G) <= 3r (i.e., š(G) <= 9 for (5, 7) and š(G) <= 12 for (7, 9)).",
+      "lean_theorem": "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound",
+      "lean_statement_sha256": "57ec7d83ca275cb828449b285997af5f48f21ba9a6155e4adcbc6e5737e688f7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C8",
+      "informal_statement": "(a) For every integer r >= 2 and every finite nonempty (2r - 1, 2r + 1)-biregular bipartite loopless multigraph G, the largest integer h for which G^+ contains a spanning 2h-regular subgraph satisfies h <= r - 1 (with h = 0 if and only if no collection of pairwise vertex-disjoint cycles covers Y), every proper (2r + 1)-edge-coloring produces at least 2r + 2 - h >= r + 3 distinct palettes, and equality 2r + 2 - h forces (2r - 1) | |Y| and missing-pair support isomorphic to h K_2 + C_{2r + 1 - 2h} with exact multiplicities 2|Y|/(2r - 1) on K_2 edges and |Y|/(2r - 1) on cycle edges (and when h = 0, a cyclic interval (2r + 1)-coloring up to color permutation). (b) Independently of color budget, š(G) >= 5 for all (3, 5)-biregular multigraphs and š(G) >= 6 for all (5, 7)- and (7, 9)-biregular multigraphs. (c) At r = 4, there exists a 32-vertex connected simple (7, 9)-biregular graph (|X| = 18, |Y| = 14, |E| = 126) admitting a proper 13-edge-coloring with 6 distinct palettes, hence satisfying š(G) = 6 < 7.",
+      "lean_theorem": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+      "lean_statement_sha256": "a5cdfe975ee4a70a0b51755f38c3e737af2c6dcee02d5c6f3a98c388f1d84460",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C9",
+      "informal_statement": "Let 1 <= a < b and k = ceil(b/a) >= 2. (1) Integral ratio b = k * a: for every finite nonempty (a, k * a)-biregular multigraph G, š(G) != k + 2, š(G) = k + 1 if and only if X partitions into k subsets each inducing an a-regular bipartite multigraph with Y, and otherwise š(G) >= k + 3; for every odd integer t >= 1, there exists a connected simple (3t, 6t)-biregular graph on 18t vertices (|X| = 12t, |Y| = 6t) with š(G) = 5 = k + 3. (2) Non-integral ratio a nmid b: š(G) >= k + 2 always; if a nmid 2b (i.e., b/a not in (1/2)Z), then š(G) >= k + 3; if a = 2s and b = (2k - 1)s (s >= 1, k >= 2), then š(G) = k + 2 if and only if after stripping k - 2 pairwise disjoint 2s-regular subsets from X, the residual (2s, 3s)-biregular multigraph admits structure (H1) or (H2); and for all s >= 1, k >= 2, the complete bipartite graph K_{2s, (2k - 1)s} admits both (H1) and (H2) and satisfies š(K_{2s, (2k - 1)s}) = k + 2.",
+      "lean_theorem": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+      "lean_statement_sha256": "0b7dd6a48a7ee3104328693a66338d555a5a5ce4e77a3e43cb8e1478ffac9931",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "T2.4",
+      "informal_statement": "**Polynomial-time computability:** Given a finite nonempty $(3, 5)$-biregular bipartite loopless multigraph $G$, deciding whether $\\check{s}(G) = 5$ or $\\check{s}(G) = 6$, constructing a cyclic interval $5$-coloring of $G$ (via Theorem 1), and constructing a palette-optimal proper $5$-edge-coloring of $G$ attaining $\\check{s}(G)$ distinct palettes can each be carried out in polynomial time in $|V(G)|$.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": true,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The claim is about running time. No compared statement or specification definition gives a machine or cost model, an input encoding, or a polynomial time bound. The written proof relies on published running times for Hopcroft-Karp bipartite matching, integral circulation, and general-graph maximum matching (Edmonds' blossom algorithm or Micali-Vazirani). A Lean proof would need verified versions of these algorithms with their time bounds, and the project supplies none. The Lean theorems cover only the reductions (C2, C4) and move-count bounds, not an algorithm or its running time."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "PaletteIndexBiregular.BipMultigraph.HasHalfIntegralStructure",
+      "kind": "nat_truncating_sub",
+      "justification": "k - 2 is used only under 2 <= k in the compared theorem, so it never truncates; k = 2 correctly gives no stripped parts."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.BipMultigraph.maxEvenHalfFactor",
+      "kind": "junk_value_api",
+      "justification": "The filtered set always contains h = 0 (empty edge set, no loops), so Finset.sup is a true maximum and the default value of an empty supremum is never used."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.BipMultigraph.paletteIndex",
+      "kind": "junk_value_api",
+      "justification": "The set is nonempty because E is finite and an injective coloring into Fin |E| is proper, so sInf is an attained minimum and sInf of the empty set never arises."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk",
+      "kind": "modulo_operator",
+      "justification": "(i + 1) % len is the cyclic successor on Fin len; two_le gives len >= 2, so the modulus is positive."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk.inj",
+      "kind": "modulo_operator",
+      "justification": "Generated injectivity lemma that repeats the incidence field; same positive modulus len >= 2."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.mk.injEq",
+      "kind": "modulo_operator",
+      "justification": "Generated injectivity equation that repeats the incidence field; same positive modulus len >= 2."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.CycleIn.rec",
+      "kind": "modulo_operator",
+      "justification": "Generated recursor that repeats the incidence field; same positive modulus len >= 2."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.Multigraph.maxDeg",
+      "kind": "junk_value_api",
+      "justification": "Finset.sup over all vertices. The compared theorem assumes V nonempty, and the value 0 for no vertices would be the intended maximum degree anyway."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.corollary_2_1_support_classification_and_cyclic_optimality",
+      "kind": "division_operator",
+      "justification": "|Y| / 3 is exact: 3|X| = 5|Y| forces 3 to divide |Y|, and part (1) also states the divisibility."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.corollary_2_2_bridge_localization_and_assembly",
+      "kind": "division_operator",
+      "justification": "|Y| / 3 is exact because 3|X| = 5|Y| for every (3,5)-biregular multigraph."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.isOddCycleEdge",
+      "kind": "modulo_operator",
+      "justification": "The modulus m = 2r + 1 - 2h is at least 3 when h <= r - 1, which holds at every use."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.isOddCycleEdge",
+      "kind": "nat_truncating_sub",
+      "justification": "2h <= 2r + 1 at every use, and i - 2h, j - 2h are guarded by the conjuncts 2h <= i and 2h <= j."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+      "kind": "division_operator",
+      "justification": "|Y| / (2r - 1) is exact: the divisibility is a conclusion in the same clause."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_3_factor_lower_bound_and_r4_separation",
+      "kind": "nat_truncating_sub",
+      "justification": "r >= 2 makes 2r - 1 and r - 1 exact, and h <= r - 1 makes 2r + 2 - h exact."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_3_multilayer_and_first_layer_3r_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "r >= 2 in part (1) and r in {3,4} in part (2), so 2r - 1 never truncates."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+      "kind": "division_operator",
+      "justification": "(b + a - 1) / a is the ceiling of b / a, and the hypothesis 1 <= a excludes division by zero."
+    },
+    {
+      "declaration": "PaletteIndexBiregular.theorem_4_universal_palette_index_gap_and_classification",
+      "kind": "nat_truncating_sub",
+      "justification": "1 <= a makes b + a - 1 exact; 2 <= k makes 2k - 1 and k - 2 exact."
+    }
+  ]
+}
