@@ -4,7 +4,7 @@ project:
   description: A vertex palette is the set of colors on its incident edges. Every finite nonempty (3,5)-biregular bipartite multigraph has a cyclic
     interval five-coloring. Five colors also suffice to minimize the number of palettes. The minimum is five exactly when pairwise disjoint cycles
     cover the degree-five side, and six otherwise. We characterize cyclic interval colorings for degrees 2r−1 and 2r+1, separate fixed and unrestricted
-    color budgets at (7,9), and classify the first attainable palette counts at integral and half-integral degree ratios. The Lean 4 package proves
+    color budgets at (7,9), and classify the first attainable palette counts at integral and half-integral degree ratios. For any finite nonempty loopless multigraph and any t >= max(1, maximum degree), cyclic interval t-colorability holds if and only if it holds on every component obtained by deleting bridges and restoring each bridge end as a pendant edge. The Lean 4 package proves
     nine of ten assessed claims, covering all nine compared statements. Polynomial running time remains unformalized. AI systems developed the
     proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1805-00260-some-results-on-the-palette-ind-synthesis
   authors:
