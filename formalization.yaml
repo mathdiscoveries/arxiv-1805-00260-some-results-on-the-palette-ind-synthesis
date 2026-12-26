@@ -38,7 +38,7 @@ sources:
   location: arXiv:1805.00260v4 (2018), Conjectures 1.3 and 1.4 and Proposition 4.15; Discrete Mathematics & Theoretical Computer Science 21(3), 2019, doi:10.23638/DMTCS-21-3-11
   relationship: independently-proves
   author_endorsement: not-contacted
-  note: Conjectures 1.3 and 1.4 pose the (3,5) questions; page 3 records that Casselgren and Toft (2015) first posed Conjecture 1.3. Proposition 4.15 gives 5 ≤ š(G) ≤ 7 for (3,5)-biregular graphs. C1 proves both conjectures at (3,5) and proves the lower bound five again, for multigraphs, by its own argument.
+  note: Conjectures 1.3 and 1.4 pose the (3,5) questions; page 3 records that Casselgren and Toft (2015) first posed Conjecture 1.3. Proposition 4.15 gives 5 ≤ š(G) ≤ 7 for (3,5)-biregular graphs. C1 proves both conjectures at (3,5) and independently proves the lower bound of Proposition 4.15 again, for multigraphs, by its own argument.
 - title: On the Palette Index of Bipartite Graphs
   authors:
   - Petros A. Petrosyan
