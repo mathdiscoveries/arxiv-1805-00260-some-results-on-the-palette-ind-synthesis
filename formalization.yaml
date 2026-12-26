@@ -35,10 +35,10 @@ sources:
   - Petros A. Petrosyan
   id: https://arxiv.org/abs/1805.00260
   type: paper
-  location: arXiv:1805.00260v4 (2018); Discrete Mathematics & Theoretical Computer Science 21(3), 2019, doi:10.23638/DMTCS-21-3-11
-  relationship: background
+  location: arXiv:1805.00260v4 (2018), Conjectures 1.3 and 1.4 and Proposition 4.15; Discrete Mathematics & Theoretical Computer Science 21(3), 2019, doi:10.23638/DMTCS-21-3-11
+  relationship: independently-proves
   author_endorsement: not-contacted
-  note: Background for palette index or interval edge coloring. The Lean proofs use no unproved result from this reference.
+  note: Conjectures 1.3 and 1.4 pose the (3,5) questions; page 3 records that Casselgren and Toft (2015) first posed Conjecture 1.3. Proposition 4.15 gives 5 ≤ š(G) ≤ 7 for (3,5)-biregular graphs. C1 proves both conjectures at (3,5) and proves the lower bound five again, for multigraphs, by its own argument.
 - title: On the Palette Index of Bipartite Graphs
   authors:
   - Petros A. Petrosyan
@@ -55,10 +55,10 @@ sources:
   - Bjarne Toft
   id: https://doi.org/10.1016/j.disc.2016.09.020
   type: paper
-  location: Discrete Mathematics 340(11), 2017, pp. 2678-2687, doi:10.1016/j.disc.2016.09.020
-  relationship: background
+  location: Discrete Mathematics 340(11), 2017, pp. 2678-2687, doi:10.1016/j.disc.2016.09.020, Theorems 2.1 and 2.2
+  relationship: adapts
   author_endorsement: not-contacted
-  note: Background for palette index or interval edge coloring. The Lean proofs use no unproved result from this reference.
+  note: Theorem 2.2 proves that a (3,5)-biregular graph has a cyclic interval 5-coloring if and only if it has an MF-subgraph, and the text after its proof conjectures that every such graph has one. C1 proves that conjecture for multigraphs and gets its coloring from the sufficiency direction of Theorem 2.2, which cyclic_interval_5_coloring_of_mf in Theorem1.lean proves by an adaptation of its path construction. Theorem 2.1 gives a cyclic interval 6-coloring.
 - title: Some Results on Cyclic Interval Edge Colorings of Graphs
   authors:
   - Armen S. Asratian
@@ -114,9 +114,9 @@ sources:
   id: https://doi.org/10.1007/s00373-020-02242-0
   type: paper
   location: Graphs and Combinatorics 37 (2021), 199–207. Theorem 1.4 in arXiv:1806.05347.
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
-  note: The paper uses the Belck and Tutte factor criterion. Lean proves the required specialization.
+  note: Theorem 1.4 states the Belck and Tutte factor criterion for multigraphs with loops. The parity cut condition of C2 is this criterion for 2-factors of the graph with one loop added at each degree-three vertex. Lean proves this specialization as lovasz_cut_of_two_factor in ParityCut.lean and two_factor_of_lovasz_cut in TutteFactor.lean.
 - title: On the Palette Index of Complete Bipartite Graphs
   authors:
   - Mirko Horňák
@@ -143,28 +143,28 @@ sources:
   - Bjarne Toft
   id: https://doi.org/10.1002/jgt.21841
   type: paper
-  location: https://doi.org/10.1002/jgt.21841
+  location: Journal of Graph Theory 80(2) (2015), 83–97, doi:10.1002/jgt.21841
   relationship: background
   author_endorsement: not-contacted
-  note: Search record only. The original text was not checked and supplies no proof step.
+  note: Casselgren and Petrosyan (2019, p. 3) record that this paper first posed the conjecture that every (a,b)-biregular graph has a cyclic interval max{a,b}-coloring, their Conjecture 1.3, whose case (3,5) C1 proves. The original text was not checked and supplies no proof step.
 - title: Die Theorie der regulären graphs
   authors:
   - Julius Petersen
   id: https://doi.org/10.1007/BF02392606
   type: paper
   location: Acta Mathematica 15 (1891), 193-220, doi:10.1007/BF02392606
-  relationship: background
+  relationship: independently-proves
   author_endorsement: not-contacted
-  note: Search record only. The original text was not checked and supplies no proof step.
+  note: Petersen's 2-factor theorem, which sources/proof.md invokes. The library proves it for 2d-regular multigraphs with loops as petersen_two_factor_decomp in GraphFoundations.lean and uses it for the 3r bound of C7 (LayerBound.lean) and the factor lower bound of C8 (Theorem3.lean). The original text was not consulted.
 - title: Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre
   authors:
   - Dénes König
   id: https://doi.org/10.1007/BF01456961
   type: paper
   location: Mathematische Annalen 77 (1916), 453-465, doi:10.1007/BF01456961
-  relationship: background
+  relationship: independently-proves
   author_endorsement: not-contacted
-  note: Search record only. The original text was not checked and supplies no proof step.
+  note: König's edge-coloring theorem for bipartite multigraphs, which sources/proof.md invokes. The library proves it as konig_edge_coloring in GraphFoundations.lean and uses it in the dichotomy of C2 (Dichotomy.lean), through Petersen's theorem in C7 and C8, and in the constructions of C9 (Theorem4.lean, IntegralRatio.lean). The original text was not consulted.
 - title: Minimum Number of Palettes in Edge Colorings
   authors:
   - Mirko Horňák
@@ -206,10 +206,28 @@ sources:
   id: https://doi.org/10.4153/CJM-1954-033-3
   type: paper
   location: Canadian Journal of Mathematics 6 (1954), 347–352
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
   note: Tutte's reduction from prescribed degrees to perfect matchings, specialized to degree two with distinct incidences for the two ends of
-    each loop.
+    each loop. C4 is about this construction, defined as tutteRel and tutteGraph in Challenge.lean, and TutteFactor.lean uses it for the cut condition of C2.
+- title: The factorization of graphs. II
+  authors:
+  - L. Lovász
+  id: https://doi.org/10.1007/BF01889919
+  type: paper
+  location: Acta Mathematica Academiae Scientiarum Hungaricae 23 (1972), 223–246
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The parity (g, f)-factor theorem. sources/proof.md derives the parity cut condition of C2 from its case g = f = 2 on the degree-five side and g = 0, f = 2 on the degree-three side, and the Lean statement of C2 names the condition after Lovász. The library proves this case as lovasz_cut_of_two_factor in ParityCut.lean and two_factor_of_lovasz_cut in TutteFactor.lean. The original text was not opened; title, author and pages are from the Crossref record of the DOI.
+- title: Some recent applications of the theory of linear inequalities to extremal combinatorial analysis
+  authors:
+  - Alan J. Hoffman
+  id: https://doi.org/10.1090/psapm/010/0114759
+  type: paper
+  location: Proceedings of Symposia in Applied Mathematics 10, Combinatorial Analysis (1960), 113–127
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Hoffman's circulation theorem. sources/proof.md uses it to extract the subgraph B of the MF-subgraph in Theorem 1 (C1) and the first layer in Theorem 3 (C7). The library proves the bipartite form it needs, a subgraph with degrees between given bounds, as hoffman_bipartite_subgraph in GraphFoundations.lean, used in Theorem1.lean and FirstLayer.lean. The original text was not opened; title, author and pages are from the Crossref record of the DOI.
 related_formalizations: []
 status:
   scope: Solution.lean imports the proofs of all nine comparison statements from PaletteIndexBiregular. The library and Solution.lean contain

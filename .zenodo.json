@@ -102,6 +102,16 @@
       "identifier": "https://doi.org/10.4153/CJM-1954-033-3",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01889919",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/psapm/010/0114759",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."

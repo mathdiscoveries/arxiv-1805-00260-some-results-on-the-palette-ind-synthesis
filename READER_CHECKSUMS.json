@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "83d6aefd1d47c36ee4c5066fc80023ec093bf5e779015aa7a19500309f84044f",
+      "source_lines": 103,
+      "reader_sha256": "25d1b825f8349a78343693a41d2aaa36e6117c0965234ce1216d035eb4671dec",
+      "reader_lines": 118,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CITATION.cff",
       "source_sha256": "dcc87915e6bcbcce297fd327458b8125f3de3dc8d15feb7a855856a8cb238dc3",
       "source_lines": 10,
@@ -36,18 +44,18 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "df26f0620e511d7ef697806010670e99cab38b771bd9159ca898b7fb2b2ddf05",
-      "source_lines": 92,
-      "reader_sha256": "5fa35f7bb3fddd3eff8b3d0a20695e63ea711a2bfeaf93621bea17192e66c974",
-      "reader_lines": 94,
+      "source_sha256": "356dd666e7ed3f94fd9b3b40371307de1e70fd5003da21b16c3420ed5488f3b5",
+      "source_lines": 102,
+      "reader_sha256": "9cc2fbb72b5f3d31d180ef302df70bac36d8a18644e2c628ebec2865e669daa6",
+      "reader_lines": 104,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "0173bf2c07984468d891f56eceaa0c27a6dc62e8907cdb24e4629db1866650c3",
-      "source_lines": 300,
-      "reader_sha256": "66ccbd9f73b4fdc2bb2257f5e04c844154b79c2b58eb64d456238216d4f51bf2",
-      "reader_lines": 297,
+      "source_sha256": "486d04533a6075427470c97401ff0bfcce7f202bf877624e41916a8d628f1b92",
+      "source_lines": 318,
+      "reader_sha256": "efbb9d963d5f7781a6d665f5cbad96ce9b3380afa081caee90740a113e9e1ffc",
+      "reader_lines": 315,
       "summary": "standalone reader metadata export"
     }
   ]

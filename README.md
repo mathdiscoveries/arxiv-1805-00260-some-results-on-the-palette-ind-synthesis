@@ -60,8 +60,16 @@ AI systems carried out the mathematical research and Lean formalization. No huma
 ## Prior work
 
 The questions at (3,5) come from Conjectures 1.3 and 1.4 of Casselgren and
-Petrosyan. The general conjectures remain outside the scope of this package.
-The following works provide background. The proofs rely on Lean and Mathlib.
+Petrosyan (2019). Conjecture 1.3 was first posed by Casselgren and Toft (2015).
+Casselgren, Petrosyan and Toft (2017, Theorem 2.2) proved that a (3,5)-biregular
+graph has a cyclic interval 5-coloring if and only if it has an MF-subgraph, and
+conjectured that every such graph has one. C1 proves that conjecture for
+multigraphs and gets the coloring from the sufficiency direction of their
+criterion, proved here by an adaptation of their path construction
+(`cyclic_interval_5_coloring_of_mf`). C1 also proves again, by its own
+argument, the lower bound five of Proposition 4.15 of Casselgren and Petrosyan.
+The general conjectures remain outside the scope of this package.
+The following works are the sources of the problem and further background.
 
 - Carl Johan Casselgren, Petros A. Petrosyan. [Some results on the palette index of graphs](https://arxiv.org/abs/1805.00260).
 - Petros A. Petrosyan. [On the Palette Index of Bipartite Graphs](https://csit.am/2017/Proceedings/DMCA/DMCA13.pdf).
@@ -74,21 +82,23 @@ The following works provide background. The proofs rely on Lean and Mathlib.
 The matching, factor and parity arguments also draw on the following classical work.
 
 - Jack Edmonds. [Paths, Trees, and Flowers](https://doi.org/10.4153/CJM-1965-045-4) (pp. 451–452, matching time bound).
-- Kostochka, Raspaud, Toft, West and Zirlin, [Cut-edges and regular factors in regular graphs of odd degree](https://doi.org/10.1007/s00373-020-02242-0). Theorem 1.4 in arXiv:1806.05347 gives the Belck and Tutte factor criterion used with loops.
+- Kostochka, Raspaud, Toft, West and Zirlin, [Cut-edges and regular factors in regular graphs of odd degree](https://doi.org/10.1007/s00373-020-02242-0). Theorem 1.4 in arXiv:1806.05347 gives the Belck and Tutte factor criterion used with loops. The parity cut condition of C2 is this criterion for 2-factors of the graph with one loop added at each degree-three vertex.
+- L. Lovász, [The factorization of graphs. II](https://doi.org/10.1007/BF01889919), Acta Mathematica Academiae Scientiarum Hungaricae 23 (1972), 223–246. The parity (g, f)-factor theorem. The written proof in `sources/proof.md` derives the cut condition of C2 from its case g = f = 2 on the degree-five side and g = 0, f = 2 on the degree-three side, and the Lean statement calls the condition Lovász's. The two forms give the same inequality: a loop adds two to a degree, so a 2-factor of the graph with loops is exactly a subgraph with these parity bounds. The library proves this case itself (`lovasz_cut_of_two_factor`, `two_factor_of_lovasz_cut`), through Tutte's reduction and Mathlib's `SimpleGraph.tutte`. The original text was not opened.
+- Alan J. Hoffman, [Some recent applications of the theory of linear inequalities to extremal combinatorial analysis](https://doi.org/10.1090/psapm/010/0114759), Proceedings of Symposia in Applied Mathematics 10 (1960), 113–127. Hoffman's circulation theorem, which the written proof uses to extract the subgraph of the MF-subgraph in C1 and the first layer in C7. The library proves the bipartite form it needs as `hoffman_bipartite_subgraph`. The original text was not opened.
+- Dénes König, [Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre](https://doi.org/10.1007/BF01456961), Mathematische Annalen 77 (1916), 453–465. The edge-coloring theorem for bipartite multigraphs, proved here as `konig_edge_coloring` and used in C2, C7, C8 and C9. The original text was not consulted.
+- Julius Petersen, [Die Theorie der regulären graphs](https://doi.org/10.1007/BF02392606), Acta Mathematica 15 (1891), 193–220. The 2-factor theorem for regular multigraphs of even degree, proved here with loops as `petersen_two_factor_decomp` and used in C7 and C8. The original text was not consulted.
+- W. T. Tutte. [A Short Proof of the Factor Theorem for Finite Graphs](https://doi.org/10.4153/CJM-1954-033-3), Canadian Journal of Mathematics 6 (1954), 347–352, pp. 348–349. Tutte's reduction from prescribed degrees to perfect matchings, specialized to degree two with distinct incidences for the two ends of each loop. C4 is about this construction (`tutteRel`, `tutteGraph`).
 
 The literature search also identified the following sources. Their original texts were not checked and no argument here relies on them.
 
 - Mirko Horňák, Juraj Hudák. [On the Palette Index of Complete Bipartite Graphs](https://doi.org/10.7151/dmgt.2015).
 - Aghasi B. Ghazaryan, Petros A. Petrosyan. [On the palette index of graphs having a spanning star](https://doi.org/10.46991/pysu:a/2022.56.3.085).
-- Carl Johan Casselgren, Bjarne Toft. [On Interval Edge Colorings of Biregular Bipartite Graphs With Small Vertex Degrees](https://doi.org/10.1002/jgt.21841).
-- Julius Petersen. [Die Theorie der regulären graphs](https://doi.org/10.1007/BF02392606).
-- Dénes König. [Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre](https://doi.org/10.1007/BF01456961).
+- Carl Johan Casselgren, Bjarne Toft. [On Interval Edge Colorings of Biregular Bipartite Graphs With Small Vertex Degrees](https://doi.org/10.1002/jgt.21841). Where Conjecture 1.3 was first posed.
 
 Further comparisons in the manuscript use the following sources.
 
 - Mirko Horňák, Rafał Kalinowski, Mariusz Meszka, Mariusz Woźniak. [Minimum Number of Palettes in Edge Colorings](https://doi.org/10.1007/s00373-013-1298-8). Introduction of palette index and connected cubic graph dichotomy.
 - Simona Bonvicini, Giuseppe Mazzuoccolo. [Edge-colorings of 4-regular graphs with the minimum number of palettes](https://doi.org/10.1007/s00373-015-1658-7). Relation to cycle decompositions and even factors in regular graphs of degree four.
 - Domenico Labbate, Davide Mattiolo, Giuseppe Mazzuoccolo, Federico Romaniello, Gloria Tabarelli. [A Characterization of Graphs with Small Palette Index](https://doi.org/10.3390/sym15010154). Decomposition into regular subgraphs for palette index at most three.
-- W. T. Tutte. [A Short Proof of the Factor Theorem for Finite Graphs](https://doi.org/10.4153/CJM-1954-033-3), Canadian Journal of Mathematics 6 (1954), 347–352, pp. 348–349. Tutte's reduction from prescribed degrees to perfect matchings, specialized to degree two with distinct incidences for the two ends of each loop.
 
 Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
