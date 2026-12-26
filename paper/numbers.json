@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "nonempty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "left",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "right",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connected",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "six",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "cases": {
+      "auxiliary": false,
+      "key": "cases",
+      "note": "Local deletion and addition tests",
+      "ratio": null,
+      "raw": "460",
+      "tex": "460",
+      "word": "four hundred sixty"
+    },
+    "edges": {
+      "auxiliary": false,
+      "key": "edges",
+      "note": "Simple edges in the example",
+      "ratio": null,
+      "raw": "126",
+      "tex": "126",
+      "word": "one hundred twenty-six"
+    },
+    "palettes": {
+      "auxiliary": false,
+      "key": "palettes",
+      "note": "Distinct incident color sets",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    }
+  }
+}
