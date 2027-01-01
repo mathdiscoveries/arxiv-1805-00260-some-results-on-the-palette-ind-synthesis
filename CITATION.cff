@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs (Lean 4 Formalization)"
+title: "(3,5)-Biregular Palette-Index Dichotomy"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:

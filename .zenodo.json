@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs",
+  "title": "(3,5)-Biregular Palette-Index Dichotomy",
   "description": "Lean 4 formalization (arxiv-1805-00260-some-results-on-the-palette-ind-synthesis). Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -112,6 +112,21 @@
       "identifier": "https://doi.org/10.1090/psapm/010/0114759",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://csit.am/2017/Proceedings/DMCA/DMCA13.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.sciencedirect.com/science/article/pii/S0012365X21004039",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://mathdb.com/p/t33b65e02d45/the-palette-index-bound-for-biregular-graphs",
+      "relation": "references",
+      "resource_type": "other"
     }
   ],
   "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."

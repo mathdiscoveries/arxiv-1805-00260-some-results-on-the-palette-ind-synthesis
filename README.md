@@ -1,4 +1,4 @@
-# Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs
+# (3,5)-Biregular Palette-Index Dichotomy
 
 In a proper edge coloring, each vertex sees a set of colors called its *palette*.
 The palette index minimizes the number of distinct palettes over all finite color budgets.
@@ -101,4 +101,4 @@ Further comparisons in the manuscript use the following sources.
 - Simona Bonvicini, Giuseppe Mazzuoccolo. [Edge-colorings of 4-regular graphs with the minimum number of palettes](https://doi.org/10.1007/s00373-015-1658-7). Relation to cycle decompositions and even factors in regular graphs of degree four.
 - Domenico Labbate, Davide Mattiolo, Giuseppe Mazzuoccolo, Federico Romaniello, Gloria Tabarelli. [A Characterization of Graphs with Small Palette Index](https://doi.org/10.3390/sym15010154). Decomposition into regular subgraphs for palette index at most three.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

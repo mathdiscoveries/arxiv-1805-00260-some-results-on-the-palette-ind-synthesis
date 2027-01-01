@@ -1,6 +1,6 @@
 version: v0.4
 project:
-  name: Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs
+  name: "(3,5)-Biregular Palette-Index Dichotomy"
   description: A vertex palette is the set of colors on its incident edges. Every finite nonempty (3,5)-biregular bipartite multigraph has a cyclic
     interval five-coloring. Five colors also suffice to minimize the number of palettes. The minimum is five exactly when pairwise disjoint cycles
     cover the degree-five side, and six otherwise. We characterize cyclic interval colorings for degrees 2r−1 and 2r+1, separate fixed and unrestricted
@@ -20,7 +20,7 @@ classification:
   - 05C70
   - 05C40
 sources:
-- title: Cyclic Interval 5-Colorings and Exact Palette-Index Dichotomy for (3,5)-Biregular Multigraphs
+- title: "(3,5)-Biregular Palette-Index Dichotomy"
   authors:
   - Tyler B. Hughes
   id: "https://doi.org/10.5281/zenodo.25530528"
