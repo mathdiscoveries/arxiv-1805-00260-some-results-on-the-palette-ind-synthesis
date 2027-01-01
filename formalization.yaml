@@ -101,9 +101,10 @@ sources:
   id: https://doi.org/10.4153/CJM-1965-045-4
   type: paper
   location: Canadian Journal of Mathematics 17 (1965), 449–467
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
-  note: Pages 451–452 bound the cost of maximum matching in the written running time argument.
+  note: Pages 451–452 give a polynomial bound for the work of the maximum matching algorithm. Part (4) of Theorem 2 in
+    sources/proof.md uses this bound, for claim T2.4 only. That claim is not formalized, and no Lean proof uses the bound.
 - title: Cut-edges and regular factors in regular graphs of odd degree
   authors:
   - Alexandr V. Kostochka
